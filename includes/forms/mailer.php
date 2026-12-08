@@ -20,6 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function icisb_send_form_mail( $form, array $fields, array $values ) {
 	$settings = icisb_get_settings();
 	$to       = 'general' === $form ? $settings['route_general'] : $settings['route_training'];
+	$to       = $to ? $to : get_option( 'admin_email' );
 	$lines    = array();
 
 	foreach ( $fields as $field ) {

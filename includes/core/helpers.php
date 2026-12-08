@@ -56,6 +56,7 @@ function icisb_default_settings() {
 		'website'             => '',
 		'map_url'             => '',
 		'socials'             => array_fill_keys( array_keys( icisb_social_platforms() ), '' ),
+		// Set on each site. Empty means the site admin email.
 		'route_training'      => '',
 		'route_general'       => '',
 		'privacy_policy_page' => 0,

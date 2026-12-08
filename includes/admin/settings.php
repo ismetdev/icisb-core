@@ -227,7 +227,7 @@ function icisb_settings_page() {
 			<table class="form-table" role="presentation">
 				<?php
 				icisb_settings_row( 'route_training', __( 'Register and Corporate Training forms', 'icisb-core' ), $s['route_training'], 'email' );
-				icisb_settings_row( 'route_general', __( 'General enquiry form', 'icisb-core' ), $s['route_general'], 'email' );
+				icisb_settings_row( 'route_general', __( 'General enquiry form', 'icisb-core' ), $s['route_general'], 'email', __( 'An empty routing field sends to the site admin email.', 'icisb-core' ) );
 				icisb_settings_row( 'rate_limit', __( 'Submissions allowed per hour', 'icisb-core' ), $s['rate_limit'], 'number', __( 'Counted for each visitor.', 'icisb-core' ) );
 				?>
 				<tr>
