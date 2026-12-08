@@ -31,6 +31,9 @@ final class ICISB_Core {
 		require_once ICISB_CORE_DIR . 'includes/partners/post-type.php';
 		require_once ICISB_CORE_DIR . 'includes/partners/query.php';
 		require_once ICISB_CORE_DIR . 'includes/entries/post-type.php';
+		require_once ICISB_CORE_DIR . 'includes/entries/data.php';
+		require_once ICISB_CORE_DIR . 'includes/entries/retention.php';
+		require_once ICISB_CORE_DIR . 'includes/entries/privacy.php';
 		require_once ICISB_CORE_DIR . 'includes/forms/schema.php';
 		require_once ICISB_CORE_DIR . 'includes/forms/rate-limit.php';
 		require_once ICISB_CORE_DIR . 'includes/forms/mailer.php';
@@ -49,9 +52,12 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/events/meta-box.php';
 			require_once ICISB_CORE_DIR . 'includes/admin/media-field.php';
 			require_once ICISB_CORE_DIR . 'includes/partners/meta-box.php';
+			require_once ICISB_CORE_DIR . 'includes/entries/admin.php';
+			require_once ICISB_CORE_DIR . 'includes/entries/export.php';
 		}
 
 		register_activation_hook( ICISB_CORE_FILE, array( __CLASS__, 'activate' ) );
+		register_deactivation_hook( ICISB_CORE_FILE, array( __CLASS__, 'deactivate' ) );
 
 		// Late, so post types registered on init exist before the flush.
 		add_action( 'init', array( __CLASS__, 'maybe_upgrade' ), 99 );
@@ -62,6 +68,13 @@ final class ICISB_Core {
 	 */
 	public static function activate() {
 		delete_option( self::VERSION_OPTION );
+	}
+
+	/**
+	 * Stop the daily job. No data is deleted.
+	 */
+	public static function deactivate() {
+		wp_clear_scheduled_hook( 'icisb_daily_retention' );
 	}
 
 	/**

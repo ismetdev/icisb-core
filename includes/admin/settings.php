@@ -259,7 +259,7 @@ function icisb_settings_page() {
 					<th scope="row"><?php esc_html_e( 'Privacy policy approved', 'icisb-core' ); ?></th>
 					<td><label><input type="checkbox" name="icisb_settings[privacy_approved]" value="1" <?php checked( $s['privacy_approved'] ); ?>> <?php esc_html_e( 'ICISB legal or compliance staff approved the text', 'icisb-core' ); ?></label></td>
 				</tr>
-				<?php icisb_settings_row( 'retention_months', __( 'Delete entries after (months)', 'icisb-core' ), $s['retention_months'], 'number', __( 'Leave empty to keep entries until staff delete them.', 'icisb-core' ) ); ?>
+				<?php icisb_settings_row( 'retention_months', __( 'Delete entries after (months)', 'icisb-core' ), $s['retention_months'], 'number', __( 'Leave empty to keep entries until staff delete them. A number here permanently deletes older entries once a day.', 'icisb-core' ) ); ?>
 			</table>
 
 			<?php submit_button(); ?>
