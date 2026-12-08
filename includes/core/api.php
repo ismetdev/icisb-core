@@ -35,3 +35,48 @@ function icisb_get_site_details() {
 
 	return $details;
 }
+
+/**
+ * Programmes that match the filters.
+ *
+ * @param array $args category, type, mode, month, featured, open_only, per_page, paged, search.
+ * @return array Keys items, total, pages.
+ */
+function icisb_get_programmes( array $args = array() ) {
+	return icisb_query_programmes( $args );
+}
+
+/**
+ * One published programme.
+ *
+ * @param int $id Programme ID.
+ * @return array|null
+ */
+function icisb_get_programme( int $id ) {
+	$post = $id ? get_post( $id ) : null;
+
+	if ( ! $post || 'icisb_programme' !== $post->post_type || 'publish' !== $post->post_status || '' !== $post->post_password ) {
+		return null;
+	}
+
+	return icisb_build_programme_item( $post );
+}
+
+/**
+ * Values for the programme filters.
+ *
+ * @return array Keys categories, types, modes, months.
+ */
+function icisb_get_programme_filter_options() {
+	return icisb_programme_filters();
+}
+
+/**
+ * Whether the superadmin approved an image. The approval screen comes in step 9.
+ *
+ * @param int $attachment_id Attachment ID.
+ * @return bool
+ */
+function icisb_image_is_approved( int $attachment_id ) {
+	return $attachment_id > 0 && (bool) get_post_meta( $attachment_id, '_icisb_approved', true );
+}
