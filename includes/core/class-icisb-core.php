@@ -56,6 +56,12 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/entries/export.php';
 		}
 
+		if ( ! is_admin() ) {
+			require_once ICISB_CORE_DIR . 'includes/schema/pieces.php';
+			require_once ICISB_CORE_DIR . 'includes/schema/yoast.php';
+			require_once ICISB_CORE_DIR . 'includes/schema/fallback.php';
+		}
+
 		register_activation_hook( ICISB_CORE_FILE, array( __CLASS__, 'activate' ) );
 		register_deactivation_hook( ICISB_CORE_FILE, array( __CLASS__, 'deactivate' ) );
 
