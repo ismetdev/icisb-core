@@ -94,3 +94,10 @@ function icisb_clean_date( $value ) {
 
 	return checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ? $value : '';
 }
+
+/**
+ * Ask LiteSpeed Cache to purge, for values that show on many pages.
+ */
+function icisb_purge_cache() {
+	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+}

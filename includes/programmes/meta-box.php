@@ -11,33 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'add_meta_boxes_icisb_programme', 'icisb_programme_add_meta_box' );
 add_action( 'save_post_icisb_programme', 'icisb_programme_save' );
-add_action( 'admin_enqueue_scripts', 'icisb_programme_assets' );
 
 /**
  * Add the box.
  */
 function icisb_programme_add_meta_box() {
 	add_meta_box( 'icisb-programme', __( 'Programme details', 'icisb-core' ), 'icisb_programme_meta_box', 'icisb_programme', 'normal', 'high' );
-}
-
-/**
- * Scripts and styles for the programme edit screen only.
- *
- * @param string $hook Admin page.
- */
-function icisb_programme_assets( $hook ) {
-	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || 'icisb_programme' !== get_current_screen()->post_type ) {
-		return;
-	}
-
-	wp_enqueue_media();
-	wp_enqueue_style( 'icisb-admin', plugins_url( 'assets/css/admin.css', ICISB_CORE_FILE ), array(), filemtime( ICISB_CORE_DIR . 'assets/css/admin.css' ) );
-	wp_enqueue_script( 'icisb-admin', plugins_url( 'assets/js/admin.js', ICISB_CORE_FILE ), array(), filemtime( ICISB_CORE_DIR . 'assets/js/admin.js' ), true );
-	wp_localize_script(
-		'icisb-admin',
-		'icisbAdmin',
-		array( 'chooseBrochure' => __( 'Choose brochure (PDF)', 'icisb-core' ) )
-	);
 }
 
 /**
@@ -164,13 +143,7 @@ function icisb_programme_meta_box( $post ) {
 		</p>
 		<p><label class="icisb-inline"><input type="checkbox" name="icisb[featured]" value="1" <?php checked( $meta( 'featured' ) ); ?>> <?php esc_html_e( 'Featured on home', 'icisb-core' ); ?></label></p>
 
-		<p>
-			<span class="icisb-label"><?php esc_html_e( 'Brochure (PDF, optional)', 'icisb-core' ); ?></span>
-			<input type="hidden" id="icisb-brochure-id" name="icisb[brochure_id]" value="<?php echo esc_attr( $brochure ); ?>">
-			<span id="icisb-brochure-name"><?php echo esc_html( $brochure ? basename( (string) get_attached_file( $brochure ) ) : '' ); ?></span>
-			<button type="button" class="button" id="icisb-brochure-choose"><?php esc_html_e( 'Choose file', 'icisb-core' ); ?></button>
-			<button type="button" class="button-link" id="icisb-brochure-remove"><?php esc_html_e( 'Remove', 'icisb-core' ); ?></button>
-		</p>
+		<?php icisb_media_field( 'icisb[brochure_id]', $brochure, 'application/pdf', __( 'Brochure (PDF, optional)', 'icisb-core' ) ); ?>
 	</div>
 	<?php
 }

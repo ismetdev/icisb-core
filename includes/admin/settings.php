@@ -57,13 +57,6 @@ function icisb_settings_register() {
 }
 
 /**
- * Ask LiteSpeed Cache to purge, because these values show on every page.
- */
-function icisb_purge_cache() {
-	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-}
-
-/**
  * Show a message on the settings page, when WordPress can.
  *
  * @param string $message Message.

@@ -19,18 +19,16 @@
 		} );
 	}
 
-	var choose = document.getElementById( 'icisb-brochure-choose' );
-
-	if ( choose ) {
-		var input = document.getElementById( 'icisb-brochure-id' );
-		var name = document.getElementById( 'icisb-brochure-name' );
+	document.querySelectorAll( '.icisb-media' ).forEach( function ( field ) {
+		var input = field.querySelector( '.icisb-media-id' );
+		var name = field.querySelector( '.icisb-media-name' );
 		var frame;
 
-		choose.addEventListener( 'click', function () {
+		field.querySelector( '.icisb-media-choose' ).addEventListener( 'click', function () {
 			if ( ! frame ) {
 				frame = window.wp.media( {
-					title: window.icisbAdmin.chooseBrochure,
-					library: { type: 'application/pdf' },
+					title: field.dataset.title,
+					library: { type: field.dataset.type },
 					multiple: false
 				} );
 				frame.on( 'select', function () {
@@ -42,9 +40,9 @@
 			frame.open();
 		} );
 
-		document.getElementById( 'icisb-brochure-remove' ).addEventListener( 'click', function () {
+		field.querySelector( '.icisb-media-remove' ).addEventListener( 'click', function () {
 			input.value = '0';
 			name.textContent = '';
 		} );
-	}
+	} );
 }() );

@@ -106,3 +106,13 @@ function icisb_get_post_event( int $post_id ) {
 
 	return icisb_build_event_item( $post );
 }
+
+/**
+ * Approved partners and clients.
+ *
+ * @param array $args type (client, partner or empty), sector (slug).
+ * @return array
+ */
+function icisb_get_partners( array $args = array() ) {
+	return icisb_query_partners( $args );
+}
