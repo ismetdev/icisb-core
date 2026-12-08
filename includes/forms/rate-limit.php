@@ -12,11 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Count this attempt unless the visitor is already at the limit.
  *
+ * @param string $bucket What is counted: send or result.
+ * @param int    $limit  Per hour. 0 uses the setting.
  * @return bool False when over the limit.
  */
-function icisb_rate_limit_take() {
+function icisb_rate_limit_take( $bucket = 'send', $limit = 0 ) {
 	$ip   = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-	$key  = 'icisb_rate_' . substr( hash_hmac( 'sha256', $ip, wp_salt() ), 0, 32 );
+	$key  = 'icisb_rate_' . $bucket . '_' . substr( hash_hmac( 'sha256', $ip, wp_salt() ), 0, 32 );
 	$hits = array_filter(
 		(array) get_transient( $key ),
 		static function ( $time ) {
@@ -24,7 +26,7 @@ function icisb_rate_limit_take() {
 		}
 	);
 
-	if ( count( $hits ) >= (int) icisb_get_settings()['rate_limit'] ) {
+	if ( count( $hits ) >= ( $limit ? $limit : (int) icisb_get_settings()['rate_limit'] ) ) {
 		return false;
 	}
 

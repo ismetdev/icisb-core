@@ -75,7 +75,7 @@ function icisb_entries_page() {
  * The list with filters and export.
  */
 function icisb_entry_list() {
-	require_once ICISB_CORE_DIR . 'includes/entries/list-table.php';
+	require_once ICISB_CORE_DIR . 'includes/entries/class-icisb-entry-list-table.php';
 
 	$table   = new ICISB_Entry_List_Table();
 	$filters = icisb_entry_filters();
@@ -217,7 +217,8 @@ function icisb_entry_status_save() {
 
 	icisb_check_entry_request( 'icisb_entry_status_' . $id );
 
-	$status = isset( $_POST['status'] ) ? sanitize_key( $_POST['status'] ) : '';
+	// The nonce is checked above, in icisb_check_entry_request().
+	$status = isset( $_POST['status'] ) ? sanitize_key( $_POST['status'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 
 	if ( 'icisb_entry' === get_post_type( $id ) && isset( icisb_entry_statuses()[ $status ] ) ) {
 		update_post_meta( $id, '_icisb_status', $status );
@@ -233,7 +234,7 @@ function icisb_entry_status_save() {
 function icisb_delete_entries_confirmed() {
 	icisb_check_entry_request( 'icisb_delete_entries' );
 
-	$ids   = isset( $_POST['entry'] ) ? array_map( 'absint', (array) $_POST['entry'] ) : array();
+	$ids   = isset( $_POST['entry'] ) ? array_map( 'absint', (array) $_POST['entry'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 	$count = count( array_filter( array_map( 'icisb_delete_entry', $ids ) ) );
 
 	wp_safe_redirect( admin_url( 'admin.php?page=icisb-entries&icisb_deleted=' . $count ) );

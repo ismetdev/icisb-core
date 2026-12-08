@@ -17,6 +17,9 @@ const ICISB_TOKEN_LIFE = 7 * DAY_IN_SECONDS;
 /** Fastest a person can fill a form, in seconds. */
 const ICISB_MIN_FILL = 3;
 
+/** Results stored per visitor per hour for submits without JavaScript. */
+const ICISB_MAX_RESULTS = 30;
+
 add_action( 'admin_post_icisb_submit', 'icisb_handle_post' );
 add_action( 'admin_post_nopriv_icisb_submit', 'icisb_handle_post' );
 add_action( 'template_redirect', 'icisb_result_nocache' );
@@ -82,7 +85,12 @@ function icisb_build_hidden_fields( $form ) {
  * @return array
  */
 function icisb_form_response( $status = 'none', $message = '', array $errors = array(), array $old = array() ) {
-	return compact( 'status', 'message', 'errors', 'old' );
+	return array(
+		'status'  => $status,
+		'message' => $message,
+		'errors'  => $errors,
+		'old'     => $old,
+	);
 }
 
 /**
@@ -245,13 +253,17 @@ function icisb_handle_post() {
 	$input  = wp_unslash( $_POST );
 	$form   = isset( $input['icisb_form'] ) ? sanitize_key( $input['icisb_form'] ) : '';
 	$result = icisb_process_form( $form, $input );
-	$key    = wp_generate_password( 32, false );
+	$back   = strtok( wp_validate_redirect( (string) wp_get_raw_referer(), home_url( '/' ) ), '#' );
 
-	// Typed values live for 10 minutes under a random key.
-	set_transient( 'icisb_result_' . $key, array( 'form' => $form ) + $result, 10 * MINUTE_IN_SECONDS );
+	// Anyone can post here, so cap how many results one visitor can store.
+	if ( isset( icisb_forms()[ $form ] ) && icisb_rate_limit_take( 'result', ICISB_MAX_RESULTS ) ) {
+		$key = wp_generate_password( 32, false );
 
-	$back = wp_validate_redirect( (string) wp_get_raw_referer(), home_url( '/' ) );
-	$back = add_query_arg( 'icisb_result', $key, strtok( $back, '#' ) );
+		// Typed values live for 10 minutes under a random key.
+		set_transient( 'icisb_result_' . $key, array( 'form' => $form ) + $result, 10 * MINUTE_IN_SECONDS );
+
+		$back = add_query_arg( 'icisb_result', $key, $back );
+	}
 
 	nocache_headers();
 	wp_safe_redirect( $back . ( isset( icisb_forms()[ $form ] ) ? '#' . $form . '-form' : '' ), 303 );

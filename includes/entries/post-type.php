@@ -10,6 +10,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'init', 'icisb_register_entries' );
+add_filter( 'pre_trash_post', 'icisb_block_entry_trash', 10, 2 );
+
+/**
+ * Entries are deleted for good or kept. They never go to the trash.
+ *
+ * @param bool|null $trash Null to carry on.
+ * @param WP_Post   $post  Post.
+ * @return bool|null
+ */
+function icisb_block_entry_trash( $trash, $post ) {
+	return 'icisb_entry' === $post->post_type ? false : $trash;
+}
 
 /**
  * Register the post type. The admin screens come in step 11.

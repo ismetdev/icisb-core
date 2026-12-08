@@ -113,7 +113,8 @@ function icisb_import_settings() {
 
 	$result = 'invalid';
 	// The path is only read after is_uploaded_file() confirms it.
-	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	// The nonce is checked above, in icisb_check_settings_request().
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification.Missing
 	$path = isset( $_FILES['icisb_file']['tmp_name'] ) ? (string) $_FILES['icisb_file']['tmp_name'] : '';
 
 	if ( $path && is_uploaded_file( $path ) && filesize( $path ) <= 100 * KB_IN_BYTES ) {

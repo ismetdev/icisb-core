@@ -83,7 +83,8 @@ function icisb_entry_ids_by_email( $email, $limit, $page = 1 ) {
 	return get_posts(
 		array(
 			'post_type'      => 'icisb_entry',
-			'post_status'    => 'any',
+			// Every status, so nothing escapes an erase request.
+			'post_status'    => array_values( get_post_stati() ),
 			'posts_per_page' => $limit,
 			'paged'          => $page,
 			'orderby'        => 'ID',

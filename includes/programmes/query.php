@@ -177,8 +177,14 @@ function icisb_session_months( array $session ) {
 	$months = array();
 
 	// The limit guards against a mistyped end year.
-	while ( $month->format( 'Y-m' ) <= $last && count( $months ) < 24 ) {
-		$months[] = $month->format( 'Y-m' );
+	for ( $i = 0; $i < 24; $i++ ) {
+		$key = $month->format( 'Y-m' );
+
+		if ( $key > $last ) {
+			break;
+		}
+
+		$months[] = $key;
 		$month    = $month->modify( '+1 month' );
 	}
 

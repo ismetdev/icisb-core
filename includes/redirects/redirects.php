@@ -26,7 +26,8 @@ add_action( 'update_option_' . ICISB_REDIRECTS_OPTION, 'icisb_purge_cache' );
 function icisb_normalise_path( $path ) {
 	$path = (string) wp_parse_url( trim( (string) $path ), PHP_URL_PATH );
 	$path = preg_replace( '/[\x00-\x20<>"]+/', '', rawurldecode( $path ) );
-	$path = trim( mb_strtolower( $path ), '/' );
+	// mbstring is optional in PHP.
+	$path = trim( function_exists( 'mb_strtolower' ) ? mb_strtolower( $path ) : strtolower( $path ), '/' );
 
 	return '' === $path ? '' : '/' . $path . '/';
 }

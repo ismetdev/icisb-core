@@ -54,6 +54,8 @@ function icisb_error_log_create_table() {
  * Add the handlers. Both keep any handler that was there before.
  */
 function icisb_error_log_register_handlers() {
+	// The handler is the feature. error_reporting() is only read, never changed.
+	// phpcs:disable WordPress.PHP.DevelopmentFunctions, WordPress.PHP.DiscouragedPHPFunctions
 	$previous_error = set_error_handler(
 		static function ( $errno, $errstr, $errfile = '', $errline = 0 ) use ( &$previous_error ) {
 			// Skip errors silenced with @ or by error_reporting.
@@ -69,6 +71,7 @@ function icisb_error_log_register_handlers() {
 			return false;
 		}
 	);
+	// phpcs:enable
 
 	$previous_exception = set_exception_handler(
 		static function ( $exception ) use ( &$previous_exception ) {
@@ -176,6 +179,8 @@ function icisb_error_log_add( $type, $file, $line ) {
 		// Anonymous class names hold a full server path after a null byte.
 		$type = explode( "\0", $type )[0];
 
+		// Our own table.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery
 		$wpdb->insert(
 			icisb_error_log_table(),
 			array(
@@ -198,6 +203,7 @@ function icisb_error_log_add( $type, $file, $line ) {
 				)
 			);
 		}
+		// phpcs:enable
 	} catch ( Throwable $ignored ) {
 		unset( $ignored );
 	} finally {

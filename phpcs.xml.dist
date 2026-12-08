@@ -16,6 +16,28 @@
     <rule ref="WordPress"/>
     <rule ref="PHPCompatibilityWP"/>
 
+    <!-- uninstall.php keeps the full cleanup as commented-out code. -->
+    <rule ref="Squiz.PHP.CommentedOutCode">
+        <exclude-pattern>/uninstall.php</exclude-pattern>
+    </rule>
+    <rule ref="Squiz.Commenting.BlockComment.NoCapital">
+        <exclude-pattern>/uninstall.php</exclude-pattern>
+    </rule>
+
+    <rule ref="WordPress.WP.Capabilities">
+        <properties>
+            <property name="custom_capabilities" type="array">
+                <element value="icisb_approve"/>
+                <element value="icisb_manage_entries"/>
+                <element value="icisb_manage_settings"/>
+                <element value="icisb_manage_own_uploads"/>
+                <element value="manage_icisb_programme_terms"/>
+                <element value="edit_icisb_programmes"/>
+                <element value="edit_icisb_partners"/>
+            </property>
+        </properties>
+    </rule>
+
     <rule ref="WordPress.WP.I18n">
         <properties>
             <property name="text_domain" type="array">

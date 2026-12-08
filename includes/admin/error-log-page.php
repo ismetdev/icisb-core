@@ -35,7 +35,8 @@ function icisb_error_log_page() {
 		return;
 	}
 
-	$rows = $wpdb->get_results(
+	// Our own table, read only on this screen.
+	$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC LIMIT 100', icisb_error_log_table() )
 	);
 	?>

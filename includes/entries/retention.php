@@ -36,8 +36,8 @@ function icisb_run_retention() {
 	$ids = get_posts(
 		array(
 			'post_type'      => 'icisb_entry',
-			'post_status'    => 'any',
-			'posts_per_page' => 500,
+			'post_status'    => array_values( get_post_stati() ),
+			'posts_per_page' => 500, // phpcs:ignore WordPress.WP.PostsPerPage
 			'fields'         => 'ids',
 			'date_query'     => array(
 				array(
