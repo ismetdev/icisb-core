@@ -6,3 +6,8 @@ node_modules/
 .env
 *.log
 *.zip
+
+# Private project notes, kept on this computer only.
+/DOCS/
+/PLAN/
+/CLAUDE.md
