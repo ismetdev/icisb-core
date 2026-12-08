@@ -1,0 +1,59 @@
+<?php
+/**
+ * Loader and version upgrade.
+ *
+ * @package ICISB_Core
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Loads modules where they are needed and runs once-per-version tasks.
+ */
+final class ICISB_Core {
+
+	/** Option that holds the last version the upgrade tasks ran for. */
+	const VERSION_OPTION = 'icisb_core_version';
+
+	/**
+	 * Load modules and add the core hooks.
+	 */
+	public static function load() {
+		require_once ICISB_CORE_DIR . 'includes/core/helpers.php';
+		require_once ICISB_CORE_DIR . 'includes/admin/error-log.php';
+		require_once ICISB_CORE_DIR . 'includes/core/api.php';
+
+		icisb_error_log_register_handlers();
+
+		if ( is_admin() ) {
+			require_once ICISB_CORE_DIR . 'includes/admin/error-log-page.php';
+		}
+
+		register_activation_hook( ICISB_CORE_FILE, array( __CLASS__, 'activate' ) );
+
+		// Late, so post types registered on init exist before the flush.
+		add_action( 'init', array( __CLASS__, 'maybe_upgrade' ), 99 );
+	}
+
+	/**
+	 * Make the upgrade tasks run again on the next request.
+	 */
+	public static function activate() {
+		delete_option( self::VERSION_OPTION );
+	}
+
+	/**
+	 * Create tables and flush rewrite rules once per plugin version.
+	 */
+	public static function maybe_upgrade() {
+		if ( get_option( self::VERSION_OPTION ) === ICISB_CORE_VERSION ) {
+			return;
+		}
+
+		icisb_error_log_create_table();
+		flush_rewrite_rules( false );
+		update_option( self::VERSION_OPTION, ICISB_CORE_VERSION );
+	}
+}

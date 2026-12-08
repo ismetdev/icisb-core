@@ -20,3 +20,10 @@ define( 'ICISB_CORE_VERSION', '0.1.0' );
 
 // Integration contract version. The theme checks this before using the plugin.
 define( 'ICISB_CORE_API_VERSION', 1 );
+
+define( 'ICISB_CORE_FILE', __FILE__ );
+define( 'ICISB_CORE_DIR', plugin_dir_path( __FILE__ ) );
+
+require_once ICISB_CORE_DIR . 'includes/core/class-icisb-core.php';
+
+ICISB_Core::load();
