@@ -66,6 +66,7 @@ function icisb_build_event_item( WP_Post $post ) {
 		'venue'      => (string) get_post_meta( $post->ID, '_icisb_event_venue', true ),
 		'mode'       => (string) get_post_meta( $post->ID, '_icisb_event_mode', true ),
 		'categories' => $categories,
+		'is_sample'  => (bool) get_post_meta( $post->ID, '_icisb_sample', true ),
 	);
 }
 

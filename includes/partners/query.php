@@ -78,6 +78,7 @@ function icisb_query_partners( array $args ) {
 			),
 			'url'     => (string) get_post_meta( $post->ID, '_icisb_website', true ),
 			'logo_id' => $logo && get_post_meta( $post->ID, '_icisb_logo_approved', true ) ? $logo : 0,
+			'is_sample' => (bool) get_post_meta( $post->ID, '_icisb_sample', true ),
 		);
 	}
 

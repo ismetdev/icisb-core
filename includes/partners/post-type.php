@@ -13,9 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', 'icisb_register_partners' );
 add_action( 'post_updated', 'icisb_partner_check_rename', 10, 3 );
-add_action( 'added_post_meta', 'icisb_partner_meta_changed', 10, 3 );
-add_action( 'updated_post_meta', 'icisb_partner_meta_changed', 10, 3 );
-add_action( 'deleted_post_meta', 'icisb_partner_meta_changed', 10, 3 );
+add_action( 'added_post_meta', 'icisb_partner_meta_changed', 10, 4 );
+add_action( 'updated_post_meta', 'icisb_partner_meta_changed', 10, 4 );
+add_action( 'deleted_post_meta', 'icisb_partner_meta_changed', 10, 4 );
 add_action( 'clean_post_cache', 'icisb_partner_purge', 10, 2 );
 
 /**
@@ -100,15 +100,23 @@ function icisb_partner_check_rename( $post_id, $after, $before ) {
 }
 
 /**
- * Remove logo approval when the logo changes, and purge on approval changes.
+ * Remove approval when the logo or website link changes, and purge on changes.
  *
  * @param int|int[] $meta_id Meta row ID.
  * @param int       $post_id Post ID.
  * @param string    $key     Meta key.
+ * @param mixed     $value   Meta value.
  */
-function icisb_partner_meta_changed( $meta_id, $post_id, $key ) {
+function icisb_partner_meta_changed( $meta_id, $post_id, $key, $value = '' ) {
 	if ( '_icisb_logo_id' === $key && ! current_user_can( 'icisb_approve' ) ) {
 		delete_post_meta( $post_id, '_icisb_logo_approved' );
+	}
+
+	// Saving an empty link for the first time changes nothing.
+	$new_empty = 'added_post_meta' === current_action() && '' === $value;
+
+	if ( '_icisb_website' === $key && ! $new_empty && ! current_user_can( 'icisb_approve' ) ) {
+		delete_post_meta( $post_id, '_icisb_display_approved' );
 	}
 
 	if ( in_array( $key, array( '_icisb_display_approved', '_icisb_logo_approved' ), true ) ) {

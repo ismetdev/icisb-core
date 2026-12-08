@@ -42,6 +42,9 @@ foreach ( array( 'is_event', 'event_start', 'event_end', 'event_time', 'event_ve
 	delete_post_meta_by_key( '_icisb_' . $icisb_key );
 }
 
+delete_post_meta_by_key( '_icisb_approved' );
+delete_post_meta_by_key( '_icisb_file_hash' );
+
 // Taxonomies are not registered during uninstall.
 foreach ( array( 'icisb_prog_cat', 'icisb_prog_type', 'icisb_sector' ) as $icisb_taxonomy ) {
 	register_taxonomy( $icisb_taxonomy, 'icisb_programme' );

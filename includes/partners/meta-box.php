@@ -76,7 +76,7 @@ function icisb_partner_meta_box( $post ) {
 				<label class="icisb-inline"><input type="checkbox" name="icisb_partner[logo_approved]" value="1" <?php checked( $meta( 'logo_approved' ) ); ?>> <?php esc_html_e( 'Show the logo', 'icisb-core' ); ?></label>
 			</fieldset>
 		<?php else : ?>
-			<p class="description"><?php esc_html_e( 'An administrator approves entries and logos. Changing the name or logo removes that approval.', 'icisb-core' ); ?></p>
+			<p class="description"><?php esc_html_e( 'An administrator approves entries and logos. Changing the name, website or logo removes that approval.', 'icisb-core' ); ?></p>
 		<?php endif; ?>
 	</div>
 	<?php
