@@ -85,7 +85,15 @@ function icisb_build_form_schema( $form ) {
 	switch ( $form ) {
 		case 'register':
 			$fields = array(
-				icisb_field( 'programme', __( 'Programme', 'icisb-core' ), 'select', array( 'required' => true, 'options' => icisb_open_programme_options() ) ),
+				icisb_field(
+					'programme',
+					__( 'Programme', 'icisb-core' ),
+					'select',
+					array(
+						'required' => true,
+						'options'  => icisb_open_programme_options(),
+					)
+				),
 				icisb_field( 'full_name', __( 'Full name', 'icisb-core' ), 'text', $name ),
 				icisb_field( 'email', __( 'Email', 'icisb-core' ), 'email', $email ),
 				icisb_field( 'phone', __( 'Phone', 'icisb-core' ), 'tel', $phone + $req ),

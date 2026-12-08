@@ -37,7 +37,12 @@ function icisb_entry_query_args( array $filters = array() ) {
 		'meta_query'  => array(), // phpcs:ignore WordPress.DB.SlowDBQuery
 	);
 
-	foreach ( array( 'form' => icisb_forms(), 'status' => icisb_entry_statuses() ) as $key => $allowed ) {
+	$choices = array(
+		'form'   => icisb_forms(),
+		'status' => icisb_entry_statuses(),
+	);
+
+	foreach ( $choices as $key => $allowed ) {
 		if ( ! empty( $filters[ $key ] ) && isset( $allowed[ $filters[ $key ] ] ) ) {
 			$args['meta_query'][] = array(
 				'key'   => '_icisb_' . $key,

@@ -205,7 +205,12 @@ function icisb_query_programmes( array $args ) {
 
 	$query = array();
 
-	foreach ( array( 'category' => 'icisb_prog_cat', 'type' => 'icisb_prog_type' ) as $key => $taxonomy ) {
+	$by_term = array(
+		'category' => 'icisb_prog_cat',
+		'type'     => 'icisb_prog_type',
+	);
+
+	foreach ( $by_term as $key => $taxonomy ) {
 		if ( '' !== $value( $key ) ) {
 			$query['tax_query'][] = array(
 				'taxonomy' => $taxonomy,
@@ -275,7 +280,12 @@ function icisb_query_programmes( array $args ) {
 function icisb_programme_filters() {
 	$options = array();
 
-	foreach ( array( 'categories' => 'icisb_prog_cat', 'types' => 'icisb_prog_type' ) as $key => $taxonomy ) {
+	$lists = array(
+		'categories' => 'icisb_prog_cat',
+		'types'      => 'icisb_prog_type',
+	);
+
+	foreach ( $lists as $key => $taxonomy ) {
 		$terms = get_terms(
 			array(
 				'taxonomy'   => $taxonomy,

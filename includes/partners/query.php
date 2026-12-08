@@ -69,15 +69,15 @@ function icisb_query_partners( array $args ) {
 		$logo  = (int) get_post_meta( $post->ID, '_icisb_logo_id', true );
 
 		$items[] = array(
-			'id'      => $post->ID,
-			'name'    => icisb_plain_text( $post->post_title ),
-			'type'    => $own_type,
-			'sector'  => array(
+			'id'        => $post->ID,
+			'name'      => icisb_plain_text( $post->post_title ),
+			'type'      => $own_type,
+			'sector'    => array(
 				'slug' => $term ? $term->slug : '',
 				'name' => $term ? icisb_plain_text( $term->name ) : '',
 			),
-			'url'     => (string) get_post_meta( $post->ID, '_icisb_website', true ),
-			'logo_id' => $logo && get_post_meta( $post->ID, '_icisb_logo_approved', true ) ? $logo : 0,
+			'url'       => (string) get_post_meta( $post->ID, '_icisb_website', true ),
+			'logo_id'   => $logo && get_post_meta( $post->ID, '_icisb_logo_approved', true ) ? $logo : 0,
 			'is_sample' => (bool) get_post_meta( $post->ID, '_icisb_sample', true ),
 		);
 	}

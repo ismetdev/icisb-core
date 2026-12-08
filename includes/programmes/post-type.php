@@ -34,7 +34,7 @@ function icisb_register_programmes() {
 			// Own permissions, so post editors cannot edit programmes.
 			'capability_type' => array( 'icisb_programme', 'icisb_programmes' ),
 			'map_meta_cap'    => true,
-			'labels'       => array(
+			'labels'          => array(
 				'name'          => __( 'Programmes', 'icisb-core' ),
 				'singular_name' => __( 'Programme', 'icisb-core' ),
 				'add_new_item'  => __( 'Add Programme', 'icisb-core' ),
@@ -42,16 +42,16 @@ function icisb_register_programmes() {
 				'search_items'  => __( 'Search Programmes', 'icisb-core' ),
 				'not_found'     => __( 'No programmes found.', 'icisb-core' ),
 			),
-			'public'       => true,
-			'has_archive'  => false,
-			'rewrite'      => array(
+			'public'          => true,
+			'has_archive'     => false,
+			'rewrite'         => array(
 				'slug'       => 'programme',
 				'with_front' => false,
 			),
-			'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
-			'show_in_rest' => true,
-			'menu_icon'    => 'dashicons-welcome-learn-more',
-			'menu_position' => 21,
+			'supports'        => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
+			'show_in_rest'    => true,
+			'menu_icon'       => 'dashicons-welcome-learn-more',
+			'menu_position'   => 21,
 		)
 	);
 

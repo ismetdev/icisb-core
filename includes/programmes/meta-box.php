@@ -63,7 +63,12 @@ function icisb_programme_meta_box( $post ) {
 	?>
 	<div class="icisb-box">
 		<?php
-		foreach ( array( 'icisb_prog_cat' => __( 'Category', 'icisb-core' ), 'icisb_prog_type' => __( 'Training type', 'icisb-core' ) ) as $taxonomy => $label ) :
+		$dropdowns = array(
+			'icisb_prog_cat'  => __( 'Category', 'icisb-core' ),
+			'icisb_prog_type' => __( 'Training type', 'icisb-core' ),
+		);
+
+		foreach ( $dropdowns as $taxonomy => $label ) :
 			$current = wp_get_object_terms( $post->ID, $taxonomy, array( 'fields' => 'ids' ) );
 			?>
 			<p>
