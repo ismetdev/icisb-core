@@ -45,6 +45,7 @@ foreach ( array( 'is_event', 'event_start', 'event_end', 'event_time', 'event_ve
 
 delete_post_meta_by_key( '_icisb_approved' );
 delete_post_meta_by_key( '_icisb_file_hash' );
+delete_post_meta_by_key( '_icisb_sample' );
 
 // Taxonomies are not registered during uninstall.
 foreach ( array( 'icisb_prog_cat', 'icisb_prog_type', 'icisb_sector' ) as $icisb_taxonomy ) {
@@ -53,5 +54,16 @@ foreach ( array( 'icisb_prog_cat', 'icisb_prog_type', 'icisb_sector' ) as $icisb
 	foreach ( get_terms( array( 'taxonomy' => $icisb_taxonomy, 'hide_empty' => false, 'fields' => 'ids' ) ) as $icisb_term ) {
 		wp_delete_term( $icisb_term, $icisb_taxonomy );
 	}
+
+	delete_option( $icisb_taxonomy . '_children' );
+}
+
+// Form results and rate limit counters.
+$icisb_names = $wpdb->get_col(
+	$wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( '_transient_icisb_' ) . '%' )
+);
+
+foreach ( $icisb_names as $icisb_name ) {
+	delete_transient( substr( $icisb_name, strlen( '_transient_' ) ) );
 }
 */
