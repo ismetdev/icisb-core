@@ -15,13 +15,16 @@ add_action( 'admin_notices', 'icisb_privacy_notice' );
 add_action( 'add_option_' . ICISB_SETTINGS_OPTION, 'icisb_purge_cache' );
 add_action( 'update_option_' . ICISB_SETTINGS_OPTION, 'icisb_purge_cache' );
 
+// Lets options.php save with the same capability as the page.
+add_filter( 'option_page_capability_icisb_settings', 'icisb_settings_capability' );
+
 /**
- * Capability for settings. Step 4 changes this to icisb_manage_settings.
+ * Capability for settings.
  *
  * @return string
  */
 function icisb_settings_capability() {
-	return 'manage_options';
+	return 'icisb_manage_settings';
 }
 
 /**

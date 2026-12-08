@@ -18,6 +18,9 @@ function icisb_register_programmes() {
 	register_post_type(
 		'icisb_programme',
 		array(
+			// Own permissions, so post editors cannot edit programmes.
+			'capability_type' => array( 'icisb_programme', 'icisb_programmes' ),
+			'map_meta_cap'    => true,
 			'labels'       => array(
 				'name'          => __( 'Programmes', 'icisb-core' ),
 				'singular_name' => __( 'Programme', 'icisb-core' ),
@@ -62,6 +65,12 @@ function icisb_register_programmes() {
 				// The programme box has one dropdown for each.
 				'meta_box_cb'       => false,
 				'show_in_rest'      => false,
+				'capabilities'      => array(
+					'manage_terms' => 'manage_icisb_programme_terms',
+					'edit_terms'   => 'manage_icisb_programme_terms',
+					'delete_terms' => 'manage_icisb_programme_terms',
+					'assign_terms' => 'edit_icisb_programmes',
+				),
 			)
 		);
 	}

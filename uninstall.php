@@ -19,6 +19,20 @@ $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'icisb_
 delete_option( 'icisb_core_version' );
 delete_option( 'icisb_settings' );
 
+require_once __DIR__ . '/includes/admin/roles.php';
+
+foreach ( icisb_role_definitions() as $icisb_slug => $icisb_definition ) {
+	$icisb_role = get_role( $icisb_slug );
+
+	if ( 'administrator' !== $icisb_slug ) {
+		remove_role( $icisb_slug );
+	} elseif ( $icisb_role ) {
+		foreach ( $icisb_definition['caps'] as $icisb_cap ) {
+			$icisb_role->remove_cap( $icisb_cap );
+		}
+	}
+}
+
 foreach ( $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'icisb_programme'" ) as $icisb_id ) {
 	wp_delete_post( (int) $icisb_id, true );
 }

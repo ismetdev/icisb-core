@@ -51,13 +51,16 @@ final class ICISB_Core {
 	}
 
 	/**
-	 * Create tables and flush rewrite rules once per plugin version.
+	 * Create tables and roles and flush rewrite rules once per plugin version.
 	 */
 	public static function maybe_upgrade() {
 		if ( get_option( self::VERSION_OPTION ) === ICISB_CORE_VERSION ) {
 			return;
 		}
 
+		require_once ICISB_CORE_DIR . 'includes/admin/roles.php';
+
+		icisb_add_roles();
 		icisb_error_log_create_table();
 		flush_rewrite_rules( false );
 		update_option( self::VERSION_OPTION, ICISB_CORE_VERSION );
