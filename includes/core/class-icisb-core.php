@@ -56,6 +56,8 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/entries/admin.php';
 			require_once ICISB_CORE_DIR . 'includes/entries/export.php';
 			require_once ICISB_CORE_DIR . 'includes/redirects/admin.php';
+			require_once ICISB_CORE_DIR . 'includes/admin/sample-data.php';
+			require_once ICISB_CORE_DIR . 'includes/admin/help-page.php';
 		}
 
 		if ( ! is_admin() ) {
