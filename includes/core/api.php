@@ -116,3 +116,42 @@ function icisb_get_post_event( int $post_id ) {
 function icisb_get_partners( array $args = array() ) {
 	return icisb_query_partners( $args );
 }
+
+/**
+ * Fields of a form.
+ *
+ * @param string $form register, corporate or general.
+ * @return array
+ */
+function icisb_get_form_schema( string $form ) {
+	return icisb_build_form_schema( $form );
+}
+
+/**
+ * Hidden inputs for a form. The only HTML the plugin gives the front end.
+ *
+ * @param string $form Form key.
+ * @return string
+ */
+function icisb_form_hidden_fields( string $form ) {
+	return icisb_build_hidden_fields( $form );
+}
+
+/**
+ * Result of the last submit.
+ *
+ * @param string $form Form key.
+ * @return array Keys status, message, errors, old.
+ */
+function icisb_get_form_result( string $form ) {
+	return icisb_read_form_result( $form );
+}
+
+/**
+ * Where the theme posts forms.
+ *
+ * @return string
+ */
+function icisb_form_action_url() {
+	return admin_url( 'admin-post.php' );
+}

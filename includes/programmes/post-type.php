@@ -10,6 +10,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'init', 'icisb_register_programmes' );
+add_action( 'clean_post_cache', 'icisb_programme_purge', 10, 2 );
+
+/**
+ * Purge after a programme changes, as lists and the register form show it.
+ *
+ * @param int     $post_id Post ID.
+ * @param WP_Post $post    Post.
+ */
+function icisb_programme_purge( $post_id, $post ) {
+	if ( 'icisb_programme' === $post->post_type ) {
+		icisb_purge_cache();
+	}
+}
 
 /**
  * Register the post type and its two taxonomies.

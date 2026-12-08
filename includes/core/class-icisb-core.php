@@ -30,6 +30,12 @@ final class ICISB_Core {
 		require_once ICISB_CORE_DIR . 'includes/media/approval.php';
 		require_once ICISB_CORE_DIR . 'includes/partners/post-type.php';
 		require_once ICISB_CORE_DIR . 'includes/partners/query.php';
+		require_once ICISB_CORE_DIR . 'includes/entries/post-type.php';
+		require_once ICISB_CORE_DIR . 'includes/forms/schema.php';
+		require_once ICISB_CORE_DIR . 'includes/forms/rate-limit.php';
+		require_once ICISB_CORE_DIR . 'includes/forms/mailer.php';
+		require_once ICISB_CORE_DIR . 'includes/forms/handler.php';
+		require_once ICISB_CORE_DIR . 'includes/forms/rest.php';
 		require_once ICISB_CORE_DIR . 'includes/core/api.php';
 
 		icisb_error_log_register_handlers();
