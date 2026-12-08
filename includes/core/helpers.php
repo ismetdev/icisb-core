@@ -18,3 +18,65 @@ if ( ! defined( 'ABSPATH' ) ) {
 function icisb_is_plugin_file( $file ) {
 	return str_starts_with( wp_normalize_path( $file ), wp_normalize_path( ICISB_CORE_DIR ) );
 }
+
+/** Option that holds all plugin settings. */
+const ICISB_SETTINGS_OPTION = 'icisb_settings';
+
+/**
+ * Social platforms with a settings field.
+ *
+ * @return array Key => label.
+ */
+function icisb_social_platforms() {
+	return array(
+		'facebook'  => 'Facebook',
+		'instagram' => 'Instagram',
+		'linkedin'  => 'LinkedIn',
+		'x'         => 'X',
+		'youtube'   => 'YouTube',
+		'tiktok'    => 'TikTok',
+	);
+}
+
+/**
+ * Default settings. Contact details stay empty until staff confirm them.
+ *
+ * @return array
+ */
+function icisb_default_settings() {
+	return array(
+		'company_name'        => 'IIUM Consultancy and Innovation Sdn. Bhd.',
+		'parent_name'         => 'IIUM Holdings Sdn. Bhd.',
+		'email_general'       => '',
+		'email_training'      => '',
+		'phone_mobile'        => '',
+		'phone_office'        => '',
+		'address'             => '',
+		'office_hours'        => '',
+		'website'             => '',
+		'map_url'             => '',
+		'socials'             => array_fill_keys( array_keys( icisb_social_platforms() ), '' ),
+		'route_training'      => '',
+		'route_general'       => '',
+		'privacy_policy_page' => 0,
+		'privacy_approved'    => false,
+		'retention_months'    => '',
+		'rate_limit'          => 5,
+		'ack_email'           => false,
+	);
+}
+
+/**
+ * Saved settings over the defaults.
+ *
+ * @return array
+ */
+function icisb_get_settings() {
+	$defaults = icisb_default_settings();
+	$saved    = get_option( ICISB_SETTINGS_OPTION, array() );
+	$settings = array_merge( $defaults, is_array( $saved ) ? $saved : array() );
+
+	$settings['socials'] = array_merge( $defaults['socials'], (array) $settings['socials'] );
+
+	return $settings;
+}

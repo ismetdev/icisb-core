@@ -29,6 +29,8 @@ final class ICISB_Core {
 
 		if ( is_admin() ) {
 			require_once ICISB_CORE_DIR . 'includes/admin/error-log-page.php';
+			require_once ICISB_CORE_DIR . 'includes/admin/settings.php';
+			require_once ICISB_CORE_DIR . 'includes/admin/export-import.php';
 		}
 
 		register_activation_hook( ICISB_CORE_FILE, array( __CLASS__, 'activate' ) );
