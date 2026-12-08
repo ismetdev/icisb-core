@@ -18,6 +18,7 @@ global $wpdb;
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'icisb_error_log' ) );
 delete_option( 'icisb_core_version' );
 delete_option( 'icisb_settings' );
+delete_option( 'icisb_redirects' );
 
 require_once __DIR__ . '/includes/admin/roles.php';
 

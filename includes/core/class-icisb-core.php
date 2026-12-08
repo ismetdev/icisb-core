@@ -39,6 +39,7 @@ final class ICISB_Core {
 		require_once ICISB_CORE_DIR . 'includes/forms/mailer.php';
 		require_once ICISB_CORE_DIR . 'includes/forms/handler.php';
 		require_once ICISB_CORE_DIR . 'includes/forms/rest.php';
+		require_once ICISB_CORE_DIR . 'includes/redirects/redirects.php';
 		require_once ICISB_CORE_DIR . 'includes/core/api.php';
 
 		icisb_error_log_register_handlers();
@@ -54,6 +55,7 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/partners/meta-box.php';
 			require_once ICISB_CORE_DIR . 'includes/entries/admin.php';
 			require_once ICISB_CORE_DIR . 'includes/entries/export.php';
+			require_once ICISB_CORE_DIR . 'includes/redirects/admin.php';
 		}
 
 		if ( ! is_admin() ) {
@@ -97,6 +99,7 @@ final class ICISB_Core {
 		icisb_error_log_create_table();
 		icisb_seed_post_categories();
 		icisb_seed_sectors();
+		icisb_seed_redirects();
 		flush_rewrite_rules( false );
 		update_option( self::VERSION_OPTION, ICISB_CORE_VERSION );
 	}

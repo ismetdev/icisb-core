@@ -28,6 +28,7 @@ function icisb_settings_export_data() {
 		'format'              => 1,
 		'privacy_policy_slug' => $page ? get_page_uri( $page ) : '',
 		'settings'            => $settings,
+		'redirects'           => array_values( (array) get_option( ICISB_REDIRECTS_OPTION, array() ) ),
 	);
 }
 
@@ -68,6 +69,11 @@ function icisb_settings_import_data( $data ) {
 	}
 
 	update_option( ICISB_SETTINGS_OPTION, icisb_sanitize_settings( $new ) );
+
+	// A file without redirects leaves the current list alone.
+	if ( is_array( $data['redirects'] ?? null ) ) {
+		update_option( ICISB_REDIRECTS_OPTION, icisb_sanitize_redirects( $data['redirects'] ) );
+	}
 
 	return $result;
 }
@@ -153,7 +159,7 @@ function icisb_export_import_section() {
 			<label for="icisb-file"><?php esc_html_e( 'Settings file', 'icisb-core' ); ?></label>
 			<input type="file" id="icisb-file" name="icisb_file" accept=".json,application/json" required>
 		</p>
-		<p><?php esc_html_e( 'Import replaces the settings above. It never turns on privacy approval.', 'icisb-core' ); ?></p>
+		<p><?php esc_html_e( 'Import replaces the settings above and the redirect list. It never turns on privacy approval.', 'icisb-core' ); ?></p>
 		<?php submit_button( __( 'Import settings', 'icisb-core' ), 'secondary', 'submit', false ); ?>
 	</form>
 	<?php
