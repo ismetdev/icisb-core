@@ -1,0 +1,17 @@
+.icisb-box label,
+.icisb-box legend,
+.icisb-box .icisb-label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.icisb-box label.icisb-inline {
+	display: inline-block;
+	font-weight: 400;
+	margin-right: 16px;
+}
+
+.icisb-sessions td {
+	vertical-align: middle;
+}

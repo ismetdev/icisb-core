@@ -23,6 +23,8 @@ final class ICISB_Core {
 	public static function load() {
 		require_once ICISB_CORE_DIR . 'includes/core/helpers.php';
 		require_once ICISB_CORE_DIR . 'includes/admin/error-log.php';
+		require_once ICISB_CORE_DIR . 'includes/programmes/post-type.php';
+		require_once ICISB_CORE_DIR . 'includes/programmes/query.php';
 		require_once ICISB_CORE_DIR . 'includes/core/api.php';
 
 		icisb_error_log_register_handlers();
@@ -31,6 +33,8 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/admin/error-log-page.php';
 			require_once ICISB_CORE_DIR . 'includes/admin/settings.php';
 			require_once ICISB_CORE_DIR . 'includes/admin/export-import.php';
+			require_once ICISB_CORE_DIR . 'includes/programmes/meta-box.php';
+			require_once ICISB_CORE_DIR . 'includes/programmes/admin-columns.php';
 		}
 
 		register_activation_hook( ICISB_CORE_FILE, array( __CLASS__, 'activate' ) );
