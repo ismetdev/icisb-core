@@ -56,7 +56,7 @@ function icisb_role_definitions() {
 	return array(
 		'icisb_programme_manager' => array(
 			'name' => __( 'Programme Manager', 'icisb-core' ),
-			'caps' => array_merge( array( 'read', 'upload_files' ), $programmes ),
+			'caps' => array_merge( array( 'read', 'upload_files', 'icisb_manage_own_uploads' ), $programmes ),
 		),
 		'icisb_news_editor'       => array(
 			'name' => __( 'News Editor', 'icisb-core' ),

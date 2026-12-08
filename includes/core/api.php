@@ -80,3 +80,29 @@ function icisb_get_programme_filter_options() {
 function icisb_image_is_approved( int $attachment_id ) {
 	return $attachment_id > 0 && (bool) get_post_meta( $attachment_id, '_icisb_approved', true );
 }
+
+/**
+ * Events, earliest first.
+ *
+ * @param array $args from, to (Y-m-d), limit, category.
+ * @return array
+ */
+function icisb_get_events( array $args = array() ) {
+	return icisb_query_events( $args );
+}
+
+/**
+ * Event details of one published post.
+ *
+ * @param int $post_id Post ID.
+ * @return array|null
+ */
+function icisb_get_post_event( int $post_id ) {
+	$post = $post_id ? get_post( $post_id ) : null;
+
+	if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status || '' !== $post->post_password ) {
+		return null;
+	}
+
+	return icisb_build_event_item( $post );
+}

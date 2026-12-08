@@ -37,6 +37,11 @@ foreach ( $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'icis
 	wp_delete_post( (int) $icisb_id, true );
 }
 
+// Event details on posts. The posts themselves stay.
+foreach ( array( 'is_event', 'event_start', 'event_end', 'event_time', 'event_venue', 'event_mode' ) as $icisb_key ) {
+	delete_post_meta_by_key( '_icisb_' . $icisb_key );
+}
+
 // Taxonomies are not registered during uninstall.
 foreach ( array( 'icisb_prog_cat', 'icisb_prog_type' ) as $icisb_taxonomy ) {
 	register_taxonomy( $icisb_taxonomy, 'icisb_programme' );

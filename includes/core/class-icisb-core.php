@@ -25,6 +25,8 @@ final class ICISB_Core {
 		require_once ICISB_CORE_DIR . 'includes/admin/error-log.php';
 		require_once ICISB_CORE_DIR . 'includes/programmes/post-type.php';
 		require_once ICISB_CORE_DIR . 'includes/programmes/query.php';
+		require_once ICISB_CORE_DIR . 'includes/events/query.php';
+		require_once ICISB_CORE_DIR . 'includes/media/uploads.php';
 		require_once ICISB_CORE_DIR . 'includes/core/api.php';
 
 		icisb_error_log_register_handlers();
@@ -35,6 +37,7 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/admin/export-import.php';
 			require_once ICISB_CORE_DIR . 'includes/programmes/meta-box.php';
 			require_once ICISB_CORE_DIR . 'includes/programmes/admin-columns.php';
+			require_once ICISB_CORE_DIR . 'includes/events/meta-box.php';
 		}
 
 		register_activation_hook( ICISB_CORE_FILE, array( __CLASS__, 'activate' ) );
@@ -62,6 +65,7 @@ final class ICISB_Core {
 
 		icisb_add_roles();
 		icisb_error_log_create_table();
+		icisb_seed_post_categories();
 		flush_rewrite_rules( false );
 		update_option( self::VERSION_OPTION, ICISB_CORE_VERSION );
 	}

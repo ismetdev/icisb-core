@@ -80,3 +80,17 @@ function icisb_get_settings() {
 
 	return $settings;
 }
+
+/**
+ * A real date in Y-m-d, or an empty string.
+ *
+ * @param mixed $value Raw value.
+ * @return string
+ */
+function icisb_clean_date( $value ) {
+	if ( ! is_string( $value ) || ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m ) ) {
+		return '';
+	}
+
+	return checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ? $value : '';
+}
