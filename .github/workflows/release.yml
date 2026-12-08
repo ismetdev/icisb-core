@@ -1,0 +1,39 @@
+name: Build zip and publish release on tag
+
+# Runs on a version tag such as v1.0.0. Builds icisb-core.zip on Linux, so paths
+# use forward slashes, and attaches it to a GitHub Release.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Build plugin zip
+        run: |
+          # git archive follows the export-ignore list in .gitattributes.
+          git archive --format=zip --prefix=icisb-core/ -o icisb-core.zip HEAD
+          unzip -l icisb-core.zip
+
+      - name: Check zip contents
+        run: |
+          unzip -Z1 icisb-core.zip > files.txt
+          grep -qx 'icisb-core/icisb-core.php' files.txt || { echo "ERROR: main file missing"; exit 1; }
+          if grep -qE '^icisb-core/(\.|DOCS/|PLAN/|CLAUDE\.md|phpcs\.xml\.dist)' files.txt; then
+            echo "ERROR: development files in zip"; exit 1
+          fi
+
+      - name: Create release and attach zip
+        uses: softprops/action-gh-release@v2
+        with:
+          files: icisb-core.zip
