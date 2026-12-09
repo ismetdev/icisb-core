@@ -2,7 +2,7 @@
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,12 +33,34 @@ Works with Yoast SEO, which stays the only SEO plugin.
 
 Deleting the plugin keeps all data.
 
+== Updates ==
+
+The plugin checks the public GitHub releases of ismetdev/icisb-core for a new
+version and offers it on the Plugins screen. No token is needed. The check
+runs in the admin area and in scheduled tasks, never on public pages. It sends
+the usual WordPress request headers to github.com and no form or entry data.
+If GitHub cannot be reached, the site works as normal.
+
+== Credits ==
+
+Updates use Plugin Update Checker by Janis Elsts, version 6.0, MIT licence.
+https://github.com/YahnisElsts/plugin-update-checker
+The licence text is in lib/plugin-update-checker/license.txt.
+
 == Changelog ==
+
+= 1.0.1 =
+* Add updates from GitHub releases, using the icisb-core.zip release file.
+* Bundle Plugin Update Checker 6.0 (MIT licence).
+* The full cleanup block in uninstall.php also clears the update checker data.
 
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds updates from GitHub releases. No settings or data change.
 
 = 1.0.0 =
 First release.

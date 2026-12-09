@@ -20,6 +20,11 @@ delete_option( 'icisb_core_version' );
 delete_option( 'icisb_settings' );
 delete_option( 'icisb_redirects' );
 
+// Update checker: stored check data, scheduled check and error notice.
+delete_site_option( 'external_updates-icisb-core' );
+wp_clear_scheduled_hook( 'puc_cron_check_updates-icisb-core' );
+delete_site_transient( 'puc_manual_check_errors-icisb-core' );
+
 require_once __DIR__ . '/includes/admin/roles.php';
 
 foreach ( icisb_role_definitions() as $icisb_slug => $icisb_definition ) {

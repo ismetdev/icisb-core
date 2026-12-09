@@ -60,6 +60,11 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/admin/help-page.php';
 		}
 
+		// Update checks run in the admin area and in scheduled tasks, never on public pages.
+		if ( is_admin() || wp_doing_cron() ) {
+			require_once ICISB_CORE_DIR . 'includes/core/updater.php';
+		}
+
 		if ( ! is_admin() ) {
 			require_once ICISB_CORE_DIR . 'includes/schema/pieces.php';
 			require_once ICISB_CORE_DIR . 'includes/schema/yoast.php';
