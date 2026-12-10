@@ -113,7 +113,18 @@ t( 'socials list or nothing', $details['socials'] ? false !== strpos( do_shortco
 
 // Template loader and theme override.
 t( 'unknown template name is refused', '' === icisb_locate_template( 'programmes/../../wp-config.php' ) && '' === icisb_get_template( '../x.php' ) );
+// Point both theme folders at an empty folder, so the result does not depend on the active theme.
+$empty_theme = trailingslashit( get_temp_dir() ) . 'icisb-test-empty-' . wp_generate_password( 6, false );
+wp_mkdir_p( $empty_theme );
+$use_empty = static function () use ( $empty_theme ) {
+	return $empty_theme;
+};
+add_filter( 'stylesheet_directory', $use_empty );
+add_filter( 'template_directory', $use_empty );
 t( 'default template path', ICISB_CORE_DIR . 'templates/programmes/card.php' === icisb_locate_template( 'programmes/card.php' ) );
+remove_filter( 'stylesheet_directory', $use_empty );
+remove_filter( 'template_directory', $use_empty );
+rmdir( $empty_theme );
 
 $theme = trailingslashit( get_temp_dir() ) . 'icisb-test-theme-' . wp_generate_password( 6, false );
 wp_mkdir_p( $theme . '/icisb-core/programmes' );
