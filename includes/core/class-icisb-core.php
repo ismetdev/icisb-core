@@ -41,6 +41,8 @@ final class ICISB_Core {
 		require_once ICISB_CORE_DIR . 'includes/forms/rest.php';
 		require_once ICISB_CORE_DIR . 'includes/redirects/redirects.php';
 		require_once ICISB_CORE_DIR . 'includes/core/api.php';
+		require_once ICISB_CORE_DIR . 'includes/templates/loader.php';
+		require_once ICISB_CORE_DIR . 'includes/shortcodes/register.php';
 
 		icisb_error_log_register_handlers();
 
