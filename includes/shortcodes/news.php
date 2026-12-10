@@ -2,7 +2,9 @@
 /**
  * [icisb_news] shortcode.
  *
- * Attributes: limit, category (slug), events_only, view_all.
+ * Attributes: limit, category (slug), events_only, view_all. With events_only the
+ * list shows upcoming events by event date, soonest first. Otherwise it shows the
+ * latest posts by publish date.
  *
  * @package ICISB_Core
  */
@@ -31,23 +33,33 @@ function icisb_render_news( $atts ) {
 		'icisb_news'
 	);
 
-	$query = array(
-		'numberposts'         => icisb_number_attribute( $atts['limit'], 3, 24 ),
-		'post_status'         => 'publish',
-		'has_password'        => false,
-		'ignore_sticky_posts' => true,
-	);
-
-	if ( '' !== sanitize_title( $atts['category'] ) ) {
-		$query['category_name'] = sanitize_title( $atts['category'] );
-	}
+	$limit    = icisb_number_attribute( $atts['limit'], 3, 24 );
+	$category = sanitize_title( $atts['category'] );
 
 	if ( icisb_flag( $atts['events_only'] ) ) {
-		$query['meta_key']   = '_icisb_is_event'; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-		$query['meta_value'] = '1'; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-	}
+		// Upcoming events by event date, soonest first. An event that is still on counts.
+		$events = icisb_get_events(
+			array(
+				'from'     => wp_date( 'Y-m-d' ),
+				'limit'    => $limit,
+				'category' => $category,
+			)
+		);
+		$posts  = array_filter( array_map( 'get_post', wp_list_pluck( $events, 'post_id' ) ) );
+	} else {
+		$query = array(
+			'numberposts'         => $limit,
+			'post_status'         => 'publish',
+			'has_password'        => false,
+			'ignore_sticky_posts' => true,
+		);
 
-	$posts = get_posts( $query );
+		if ( '' !== $category ) {
+			$query['category_name'] = $category;
+		}
+
+		$posts = get_posts( $query );
+	}
 
 	if ( ! $posts ) {
 		return '';

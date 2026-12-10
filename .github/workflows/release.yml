@@ -29,7 +29,7 @@ jobs:
         run: |
           unzip -Z1 icisb-core.zip > files.txt
           grep -qx 'icisb-core/icisb-core.php' files.txt || { echo "ERROR: main file missing"; exit 1; }
-          if grep -qE '^icisb-core/(\.|DOCS/|PLAN/|CLAUDE\.md|phpcs\.xml\.dist)' files.txt; then
+          if grep -qE '^icisb-core/(\.|DOCS/|PLAN/|tests/|CLAUDE\.md|phpcs\.xml\.dist)' files.txt; then
             echo "ERROR: development files in zip"; exit 1
           fi
 
