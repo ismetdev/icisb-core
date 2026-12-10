@@ -24,19 +24,28 @@ function icisb_service_short_type( $post_type ) {
 }
 
 /**
- * Default button address: the enquiry form with this service chosen. A corporate
- * offer goes to the corporate hub, where the corporate form is. A consultancy
- * service goes to the contact page.
+ * Default button address: the enquiry form with this service chosen.
+ *
+ * Staff choose the page in the settings. With no page chosen, the button opens
+ * the contact page, or the home page when there is no contact page.
  *
  * @param WP_Post $post Service.
  * @return string
  */
 function icisb_service_default_cta_url( WP_Post $post ) {
-	if ( 'icisb_corporate' === $post->post_type ) {
-		return add_query_arg( 'service', $post->ID, home_url( '/corporate-training/' ) ) . '#corporate-form';
+	$corporate = 'icisb_corporate' === $post->post_type;
+	$settings  = icisb_get_settings();
+	$page_id   = (int) $settings[ $corporate ? 'cta_corporate_page' : 'cta_consult_page' ];
+	$page      = $page_id ? get_post( $page_id ) : null;
+
+	if ( ! $page || 'publish' !== $page->post_status ) {
+		$page = get_page_by_path( 'contact' );
+		$page = $page && 'publish' === $page->post_status ? $page : null;
 	}
 
-	return add_query_arg( 'service', $post->ID, home_url( '/contact/' ) ) . '#general-form';
+	$base = $page ? (string) get_permalink( $page ) : home_url( '/' );
+
+	return add_query_arg( 'service', $post->ID, $base ) . ( $corporate ? '#corporate-form' : '#general-form' );
 }
 
 /**

@@ -92,6 +92,21 @@ t( 'draft not returned', null === icisb_get_service( $d ) );
 t( 'unknown id null', null === icisb_get_service( 99999999 ) );
 t( 'non service id null', null === icisb_get_service( (int) get_option( 'page_on_front' ) ) );
 
+// Button page setting. With none chosen the contact page is used, or the home page.
+$old_settings = get_option( ICISB_SETTINGS_OPTION );
+$page_id      = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'ZZ Enquiry Page' ) );
+$ids[]        = $page_id;
+$set          = is_array( $old_settings ) ? $old_settings : array();
+$set['cta_corporate_page'] = $page_id;
+update_option( ICISB_SETTINGS_OPTION, $set );
+$u = icisb_get_service( $b )['cta']['url'];
+t( 'corporate cta uses chosen page', 0 === strpos( $u, (string) get_permalink( $page_id ) ) && '#corporate-form' === substr( $u, -15 ), $u );
+$set['cta_corporate_page'] = 0;
+update_option( ICISB_SETTINGS_OPTION, $set );
+$u = icisb_get_service( $b )['cta']['url'];
+t( 'no page falls back to a real address', 0 === strpos( $u, home_url( '/' ) ), $u );
+update_option( ICISB_SETTINGS_OPTION, is_array( $old_settings ) ? $old_settings : array() );
+
 // Lists.
 $all = wp_list_pluck( icisb_get_services(), 'id' );
 t( 'list has published', in_array( $a, $all, true ) && in_array( $b, $all, true ) && in_array( $p, $all, true ) );
