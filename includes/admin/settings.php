@@ -117,7 +117,7 @@ function icisb_sanitize_settings( $input ) {
 		$clean['socials'][ $platform ] = esc_url_raw( $url, array( 'http', 'https' ) );
 	}
 
-	foreach ( array( 'cta_consult_page', 'cta_corporate_page' ) as $key ) {
+	foreach ( array( 'cta_consult_page', 'cta_corporate_page', 'done_page_register', 'done_page_corporate', 'done_page_general' ) as $key ) {
 		$cta_page      = absint( $text( $key ) );
 		$clean[ $key ] = $cta_page && 'page' === get_post_type( $cta_page ) ? $cta_page : 0;
 	}
@@ -233,6 +233,33 @@ function icisb_settings_page() {
 				<?php
 				icisb_settings_row( 'route_training', __( 'Register and Corporate Training forms', 'icisb-core' ), $s['route_training'], 'email' );
 				icisb_settings_row( 'route_general', __( 'General enquiry form', 'icisb-core' ), $s['route_general'], 'email', __( 'An empty routing field sends to the site admin email.', 'icisb-core' ) );
+				foreach ( icisb_forms() as $icisb_form_key => $icisb_form_label ) {
+					$icisb_after_key = 'done_page_' . $icisb_form_key;
+					?>
+					<tr>
+						<th scope="row"><label for="icisb-<?php echo esc_attr( $icisb_after_key ); ?>">
+							<?php
+							/* translators: %s: form name. */
+							echo esc_html( sprintf( __( 'After sending: %s', 'icisb-core' ), $icisb_form_label ) );
+							?>
+						</label></th>
+						<td>
+							<?php
+							wp_dropdown_pages(
+								array(
+									'name'              => esc_attr( 'icisb_settings[' . $icisb_after_key . ']' ),
+									'id'                => esc_attr( 'icisb-' . $icisb_after_key ),
+									'selected'          => (int) $s[ $icisb_after_key ],
+									'show_option_none'  => esc_html__( 'Stay on the page and show a message', 'icisb-core' ),
+									'option_none_value' => '0',
+								)
+							);
+							?>
+						</td>
+					</tr>
+					<?php
+				}
+
 				icisb_settings_row( 'rate_limit', __( 'Submissions allowed per hour', 'icisb-core' ), $s['rate_limit'], 'number', __( 'Counted for each visitor.', 'icisb-core' ) );
 				?>
 				<tr>

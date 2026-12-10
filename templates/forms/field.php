@@ -53,7 +53,14 @@ $icisb_html .= $icisb_field['required'] ? ' required' : '';
 		<?php elseif ( 'textarea' === $icisb_type ) : ?>
 			<textarea class="icisb-field__control" maxlength="5000"<?php echo $icisb_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>><?php echo esc_textarea( $args['value'] ); ?></textarea>
 		<?php else : ?>
-			<input class="icisb-field__control" type="<?php echo esc_attr( $icisb_type ); ?>" value="<?php echo esc_attr( $args['value'] ); ?>"<?php echo 'number' === $icisb_type ? ' min="1" max="10000"' : ' maxlength="200"'; ?><?php echo $icisb_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
+			<?php if ( 'text' === $icisb_type && $icisb_field['options'] ) : ?>
+				<datalist id="<?php echo esc_attr( $icisb_id ); ?>-list">
+					<?php foreach ( $icisb_field['options'] as $icisb_option ) : ?>
+						<option value="<?php echo esc_attr( $icisb_option ); ?>"></option>
+					<?php endforeach; ?>
+				</datalist>
+			<?php endif; ?>
+			<input class="icisb-field__control" type="<?php echo esc_attr( $icisb_type ); ?>"<?php echo 'text' === $icisb_type && $icisb_field['options'] ? ' list="' . esc_attr( $icisb_id ) . '-list"' : ''; ?> value="<?php echo esc_attr( $args['value'] ); ?>"<?php echo 'number' === $icisb_type ? ' min="1" max="10000"' : ' maxlength="200"'; ?><?php echo $icisb_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
 		<?php endif; ?>
 	<?php endif; ?>
 	<?php if ( $icisb_help ) : ?>
