@@ -39,12 +39,12 @@ foreach ( icisb_role_definitions() as $icisb_slug => $icisb_definition ) {
 	}
 }
 
-foreach ( $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'icisb_programme', 'icisb_partner', 'icisb_entry' )" ) as $icisb_id ) {
+foreach ( $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'icisb_programme', 'icisb_partner', 'icisb_entry', 'icisb_consultancy', 'icisb_corporate', 'icisb_person' )" ) as $icisb_id ) {
 	wp_delete_post( (int) $icisb_id, true );
 }
 
 // Event details on posts. The posts themselves stay.
-foreach ( array( 'is_event', 'event_start', 'event_end', 'event_time', 'event_venue', 'event_mode' ) as $icisb_key ) {
+foreach ( array( 'is_event', 'event_start', 'event_end', 'event_time', 'event_venue', 'event_mode', 'event_register_url' ) as $icisb_key ) {
 	delete_post_meta_by_key( '_icisb_' . $icisb_key );
 }
 
@@ -53,7 +53,7 @@ delete_post_meta_by_key( '_icisb_file_hash' );
 delete_post_meta_by_key( '_icisb_sample' );
 
 // Taxonomies are not registered during uninstall.
-foreach ( array( 'icisb_prog_cat', 'icisb_prog_type', 'icisb_sector' ) as $icisb_taxonomy ) {
+foreach ( array( 'icisb_prog_cat', 'icisb_prog_type', 'icisb_sector', 'icisb_person_group' ) as $icisb_taxonomy ) {
 	register_taxonomy( $icisb_taxonomy, 'icisb_programme' );
 
 	foreach ( get_terms( array( 'taxonomy' => $icisb_taxonomy, 'hide_empty' => false, 'fields' => 'ids' ) ) as $icisb_term ) {
