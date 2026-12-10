@@ -43,7 +43,8 @@ function icisb_seed_redirects() {
 	$targets = array(
 		'/programmes/'           => array( 'artificial-intelligence', 'power-bi', 'occupational-safety-and-health', 'cyber-security', 'blockchain', 'illustrator', 'android-app-development', 'fundamentals-of-digital-marketing', 'finance-for-non-finance-managers', 'cibfl', 'cstp', 'lead-forward-leadership-skills-for-young-professionals-2' ),
 		'/'                      => array( 'sample-page' ),
-		'/consultancy-projects/' => array( '4794-2', 'list-of-consultants' ),
+		'/consultancy-projects/' => array( '4794-2' ),
+		'/our-people/'           => array( 'list-of-consultants' ),
 		'/about/'                => array( 'kod-bidang', 'our-clients/tenaga-nasional-berhad-tnb' ),
 	);
 	$list    = array();

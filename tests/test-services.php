@@ -64,7 +64,7 @@ wp_update_post( array( 'ID' => $a, 'post_excerpt' => 'Alpha summary' ) );
 $b = $mk( 'icisb_corporate', 'ZZ Beta', array(
 	'_icisb_svc_price_amount' => '900',
 	'_icisb_svc_price_quote'  => '1',
-	'_icisb_svc_format'       => wp_json_encode( array( 'online' ) ),
+	'_icisb_svc_format'       => array( 'online' ),
 	'_icisb_svc_duration'     => '2 days',
 	'_icisb_sample'           => '1',
 ) );

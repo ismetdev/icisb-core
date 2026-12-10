@@ -30,6 +30,41 @@ function icisb_help_menu() {
 }
 
 /**
+ * Help topics added in version 2: services, people and shortcodes.
+ *
+ * @return array Title => steps.
+ */
+function icisb_help_topics_v2() {
+	return array(
+		__( 'Add a consultancy service', 'icisb-core' )    => array(
+			__( 'Go to Consultancy Services, then Add Consultancy Service.', 'icisb-core' ),
+			__( 'Type the title. In Service details, fill in the One-line summary and the Overview. These two are required.', 'icisb-core' ),
+			__( 'Add Key benefits, Deliverables and outcomes, Who it is for and FAQ if you have them.', 'icisb-core' ),
+			__( 'Set the price in Price (MYR), or tick Contact us for quotation. With neither, no price is shown.', 'icisb-core' ),
+			__( 'Click Publish. A service with no summary or overview stays a draft.', 'icisb-core' ),
+		),
+		__( 'Add a corporate training offer', 'icisb-core' ) => array(
+			__( 'Go to Corporate Training, then Add Corporate Training Offer.', 'icisb-core' ),
+			__( 'Fill in the title, One-line summary and Overview, then choose the Training format and Duration.', 'icisb-core' ),
+			__( 'Set the price or tick Contact us for quotation, then click Publish.', 'icisb-core' ),
+			__( 'Published offers also appear as suggestions in the Training topic of the Corporate Training form.', 'icisb-core' ),
+		),
+		__( 'Add a person', 'icisb-core' )                 => array(
+			__( 'Go to People, then Add Person.', 'icisb-core' ),
+			__( 'Type the name. Add the position, choose the group, and add a short bio and LinkedIn address if you want.', 'icisb-core' ),
+			__( 'Add a photo. It shows on the website after an administrator approves it in Media.', 'icisb-core' ),
+			__( 'Drag the rows in the People list to change the order. Click Publish.', 'icisb-core' ),
+		),
+		__( 'Use a shortcode in Elementor', 'icisb-core' ) => array(
+			__( 'Edit the page with Elementor and add a Shortcode widget.', 'icisb-core' ),
+			__( 'Paste one of: [icisb_programmes], [icisb_news], [icisb_calendar], [icisb_services], [icisb_socials], or [icisb_form form="general"].', 'icisb-core' ),
+			__( 'For services, add type="consultancy" or type="corporate", and limit="6" to show fewer.', 'icisb-core' ),
+			__( 'Update the page. The list changes by itself when you add or change content.', 'icisb-core' ),
+		),
+	);
+}
+
+/**
  * The how-tos.
  *
  * @return array Title => steps.
@@ -82,7 +117,7 @@ function icisb_help_page() {
 
 	echo '<div class="wrap"><h1>' . esc_html__( 'ICISB Help', 'icisb-core' ) . '</h1>';
 
-	foreach ( icisb_help_topics() as $title => $steps ) {
+	foreach ( array_merge( icisb_help_topics(), icisb_help_topics_v2() ) as $title => $steps ) {
 		echo '<h2>' . esc_html( $title ) . '</h2><ol>';
 
 		foreach ( $steps as $step ) {
