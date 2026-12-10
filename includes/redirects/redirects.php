@@ -138,3 +138,29 @@ function icisb_do_redirect() {
 		exit;
 	}
 }
+
+/**
+ * One-time update for version 2: /list-of-consultants/ goes to /our-people/.
+ *
+ * Only the untouched version 1 rule is changed. A rule an admin edited, disabled
+ * or removed is left alone. Runs once.
+ */
+function icisb_update_redirects_v2() {
+	if ( get_option( 'icisb_redirects_v2_done' ) ) {
+		return;
+	}
+
+	$rows = get_option( ICISB_REDIRECTS_OPTION );
+
+	if ( is_array( $rows ) ) {
+		foreach ( $rows as $index => $row ) {
+			if ( is_array( $row ) && '/list-of-consultants/' === ( $row['from'] ?? '' ) && '/consultancy-projects/' === ( $row['to'] ?? '' ) && ! empty( $row['enabled'] ) ) {
+				$rows[ $index ]['to'] = '/our-people/';
+			}
+		}
+
+		update_option( ICISB_REDIRECTS_OPTION, $rows );
+	}
+
+	update_option( 'icisb_redirects_v2_done', '1' );
+}

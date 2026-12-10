@@ -118,6 +118,7 @@ final class ICISB_Core {
 		icisb_seed_sectors();
 		icisb_seed_person_groups();
 		icisb_seed_redirects();
+		icisb_update_redirects_v2();
 		flush_rewrite_rules( false );
 		update_option( self::VERSION_OPTION, ICISB_CORE_VERSION );
 	}

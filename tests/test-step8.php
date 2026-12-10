@@ -63,3 +63,55 @@ if ( false !== $saved ) {
 }
 
 } )();
+
+( static function () {
+
+$saved = get_option( ICISB_REDIRECTS_OPTION );
+$done  = get_option( 'icisb_redirects_v2_done' );
+$find  = static function () {
+	foreach ( get_option( ICISB_REDIRECTS_OPTION ) as $row ) {
+		if ( '/list-of-consultants/' === $row['from'] ) {
+			return $row;
+		}
+	}
+
+	return null;
+};
+
+// Untouched v1 rule: changed once.
+update_option( ICISB_REDIRECTS_OPTION, array( array( 'from' => '/list-of-consultants/', 'to' => '/consultancy-projects/', 'enabled' => true ), array( 'from' => '/x/', 'to' => '/y/', 'enabled' => true ) ) );
+delete_option( 'icisb_redirects_v2_done' );
+icisb_update_redirects_v2();
+t( 'untouched rule updated', '/our-people/' === $find()['to'] );
+t( 'other rules untouched', '/y/' === get_option( ICISB_REDIRECTS_OPTION )[1]['to'] );
+
+// Runs once: a later edit stays.
+update_option( ICISB_REDIRECTS_OPTION, array( array( 'from' => '/list-of-consultants/', 'to' => '/consultancy-projects/', 'enabled' => true ) ) );
+icisb_update_redirects_v2();
+t( 'runs only once', '/consultancy-projects/' === $find()['to'] );
+
+// Edited rule: left alone.
+update_option( ICISB_REDIRECTS_OPTION, array( array( 'from' => '/list-of-consultants/', 'to' => '/custom/', 'enabled' => true ) ) );
+delete_option( 'icisb_redirects_v2_done' );
+icisb_update_redirects_v2();
+t( 'edited target kept', '/custom/' === $find()['to'] );
+
+// Disabled rule: left alone. No rule: nothing added.
+update_option( ICISB_REDIRECTS_OPTION, array( array( 'from' => '/list-of-consultants/', 'to' => '/consultancy-projects/', 'enabled' => false ) ) );
+delete_option( 'icisb_redirects_v2_done' );
+icisb_update_redirects_v2();
+t( 'disabled rule kept', '/consultancy-projects/' === $find()['to'] );
+update_option( ICISB_REDIRECTS_OPTION, array() );
+delete_option( 'icisb_redirects_v2_done' );
+icisb_update_redirects_v2();
+t( 'nothing added when removed', array() === get_option( ICISB_REDIRECTS_OPTION ) );
+
+update_option( ICISB_REDIRECTS_OPTION, $saved );
+
+if ( false === $done ) {
+	delete_option( 'icisb_redirects_v2_done' );
+} else {
+	update_option( 'icisb_redirects_v2_done', $done );
+}
+
+} )();
