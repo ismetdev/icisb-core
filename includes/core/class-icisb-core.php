@@ -43,6 +43,7 @@ final class ICISB_Core {
 		require_once ICISB_CORE_DIR . 'includes/core/api.php';
 		require_once ICISB_CORE_DIR . 'includes/services/post-types.php';
 		require_once ICISB_CORE_DIR . 'includes/services/schema.php';
+		require_once ICISB_CORE_DIR . 'includes/people/post-type.php';
 		require_once ICISB_CORE_DIR . 'includes/templates/loader.php';
 		require_once ICISB_CORE_DIR . 'includes/shortcodes/register.php';
 
@@ -60,6 +61,7 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/services/save.php';
 			require_once ICISB_CORE_DIR . 'includes/services/admin-columns.php';
 			require_once ICISB_CORE_DIR . 'includes/services/yoast.php';
+			require_once ICISB_CORE_DIR . 'includes/people/meta-box.php';
 			require_once ICISB_CORE_DIR . 'includes/partners/meta-box.php';
 			require_once ICISB_CORE_DIR . 'includes/entries/admin.php';
 			require_once ICISB_CORE_DIR . 'includes/entries/export.php';
@@ -114,6 +116,7 @@ final class ICISB_Core {
 		icisb_error_log_create_table();
 		icisb_seed_post_categories();
 		icisb_seed_sectors();
+		icisb_seed_person_groups();
 		icisb_seed_redirects();
 		flush_rewrite_rules( false );
 		update_option( self::VERSION_OPTION, ICISB_CORE_VERSION );

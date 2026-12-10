@@ -201,3 +201,15 @@ function icisb_get_service_fields( string $type ) {
 
 	return icisb_service_fields( $types[ $type ] );
 }
+
+/**
+ * Published people, by sort order then name.
+ *
+ * @param array $args group (slug).
+ * @return array List of person items.
+ */
+function icisb_get_people( array $args = array() ) {
+	require_once ICISB_CORE_DIR . 'includes/people/query.php';
+
+	return icisb_query_people( $args );
+}

@@ -42,6 +42,7 @@ function icisb_role_definitions() {
 	// Training Manager edits corporate training. Content Editor edits consultancy services.
 	$corporate   = icisb_post_type_caps( 'icisb_corporates' );
 	$consultancy = icisb_post_type_caps( 'icisb_consultancies' );
+	$people      = icisb_post_type_caps( 'icisb_people' );
 
 	$programmes = array(
 		'edit_icisb_programmes',
@@ -88,7 +89,7 @@ function icisb_role_definitions() {
 		),
 		'icisb_news_editor'       => array(
 			'name' => __( 'Content Editor', 'icisb-core' ),
-			'caps' => array_merge( array( 'read', 'upload_files' ), $posts, $partners, $consultancy ),
+			'caps' => array_merge( array( 'read', 'upload_files' ), $posts, $partners, $consultancy, $people ),
 		),
 		'icisb_enquiry_officer'   => array(
 			'name' => __( 'Enquiry Officer', 'icisb-core' ),
@@ -102,6 +103,7 @@ function icisb_role_definitions() {
 				$partners,
 				$corporate,
 				$consultancy,
+				$people,
 				array(
 					'delete_icisb_partners',
 					'delete_others_icisb_partners',
