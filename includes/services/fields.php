@@ -30,14 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * The post types that use the field engine.
- *
- * @return string[]
- */
-function icisb_service_post_types() {
-	return array( 'icisb_consultancy', 'icisb_corporate' );
-}
+// icisb_service_post_types() lives in post-types.php, which always loads.
 
 /**
  * Meta key of a field.

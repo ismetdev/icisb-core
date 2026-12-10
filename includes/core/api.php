@@ -157,6 +157,30 @@ function icisb_form_action_url() {
 }
 
 /**
+ * One published consultancy service or corporate training offer.
+ *
+ * @param int $id Post ID.
+ * @return array|null
+ */
+function icisb_get_service( int $id ) {
+	require_once ICISB_CORE_DIR . 'includes/services/query.php';
+
+	return icisb_query_service( $id );
+}
+
+/**
+ * Published services, by title or in the order of the ids given.
+ *
+ * @param array $args type (consultancy, corporate or empty), per_page, paged, ids.
+ * @return array List of service items.
+ */
+function icisb_get_services( array $args = array() ) {
+	require_once ICISB_CORE_DIR . 'includes/services/query.php';
+
+	return icisb_query_services( $args );
+}
+
+/**
  * The ordered field list of a service type, so the theme can print fields it does
  * not know about yet.
  *

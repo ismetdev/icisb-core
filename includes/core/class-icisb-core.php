@@ -41,6 +41,7 @@ final class ICISB_Core {
 		require_once ICISB_CORE_DIR . 'includes/forms/rest.php';
 		require_once ICISB_CORE_DIR . 'includes/redirects/redirects.php';
 		require_once ICISB_CORE_DIR . 'includes/core/api.php';
+		require_once ICISB_CORE_DIR . 'includes/services/post-types.php';
 		require_once ICISB_CORE_DIR . 'includes/templates/loader.php';
 		require_once ICISB_CORE_DIR . 'includes/shortcodes/register.php';
 
@@ -56,6 +57,7 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/admin/media-field.php';
 			require_once ICISB_CORE_DIR . 'includes/services/meta-box.php';
 			require_once ICISB_CORE_DIR . 'includes/services/save.php';
+			require_once ICISB_CORE_DIR . 'includes/services/admin-columns.php';
 			require_once ICISB_CORE_DIR . 'includes/partners/meta-box.php';
 			require_once ICISB_CORE_DIR . 'includes/entries/admin.php';
 			require_once ICISB_CORE_DIR . 'includes/entries/export.php';

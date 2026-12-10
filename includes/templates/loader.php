@@ -29,6 +29,8 @@ function icisb_template_names() {
 		'forms/form.php',
 		'forms/field.php',
 		'site/socials.php',
+		'services/list.php',
+		'services/card.php',
 	);
 }
 

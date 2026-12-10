@@ -27,6 +27,7 @@ function icisb_register_shortcodes() {
 		'icisb_form'        => 'icisb_shortcode_form',
 		'icisb_site_detail' => 'icisb_shortcode_site_detail',
 		'icisb_socials'     => 'icisb_shortcode_socials',
+		'icisb_services'    => 'icisb_shortcode_services',
 	);
 
 	foreach ( $tags as $tag => $callback ) {
@@ -92,6 +93,18 @@ function icisb_shortcode_site_detail( $atts ) {
 	require_once ICISB_CORE_DIR . 'includes/shortcodes/site.php';
 
 	return icisb_render_site_detail( $atts );
+}
+
+/**
+ * [icisb_services] Service cards.
+ *
+ * @param array|string $atts Attributes.
+ * @return string
+ */
+function icisb_shortcode_services( $atts ) {
+	require_once ICISB_CORE_DIR . 'includes/shortcodes/services.php';
+
+	return icisb_render_services( $atts );
 }
 
 /**
