@@ -155,3 +155,25 @@ function icisb_get_form_result( string $form ) {
 function icisb_form_action_url() {
 	return admin_url( 'admin-post.php' );
 }
+
+/**
+ * The ordered field list of a service type, so the theme can print fields it does
+ * not know about yet.
+ *
+ * @param string $type consultancy or corporate.
+ * @return array Field name => definition (label, hint, type, options, fields and so on).
+ */
+function icisb_get_service_fields( string $type ) {
+	$types = array(
+		'consultancy' => 'icisb_consultancy',
+		'corporate'   => 'icisb_corporate',
+	);
+
+	if ( ! isset( $types[ $type ] ) ) {
+		return array();
+	}
+
+	require_once ICISB_CORE_DIR . 'includes/services/fields.php';
+
+	return icisb_service_fields( $types[ $type ] );
+}

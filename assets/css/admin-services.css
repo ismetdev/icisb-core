@@ -1,0 +1,62 @@
+.icisb-service-box .icisb-field {
+	margin: 0 0 18px;
+}
+
+.icisb-service-box .icisb-label,
+.icisb-service-box .icisb-field > label:not(.icisb-inline) {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.icisb-service-box label.icisb-inline {
+	display: inline-block;
+	font-weight: 400;
+	margin-right: 16px;
+}
+
+.icisb-service-box .icisb-group {
+	border-top: 1px solid #dcdcde;
+	margin: 24px 0 12px;
+	padding-top: 16px;
+}
+
+.icisb-service-box .icisb-required {
+	color: #b32d2e;
+}
+
+.icisb-service-box .icisb-row {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	margin: 0 0 10px;
+	padding: 10px 12px;
+}
+
+.icisb-service-box .icisb-row p {
+	margin: 0 0 8px;
+}
+
+.icisb-service-box .icisb-row label {
+	display: block;
+	font-weight: 600;
+}
+
+.icisb-service-box .icisb-row-actions {
+	margin: 0;
+}
+
+.icisb-service-box .icisb-row-actions button {
+	margin-right: 12px;
+}
+
+.icisb-service-box .icisb-counter {
+	color: #646970;
+	display: block;
+	font-size: 12px;
+	margin-top: 2px;
+}
+
+.icisb-service-box .icisb-counter--over {
+	color: #b32d2e;
+	font-weight: 600;
+}

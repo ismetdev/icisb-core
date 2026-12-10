@@ -17,7 +17,7 @@ add_action( 'admin_enqueue_scripts', 'icisb_edit_screen_assets' );
  * @param string $hook Admin page.
  */
 function icisb_edit_screen_assets( $hook ) {
-	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! in_array( get_current_screen()->post_type, array( 'icisb_programme', 'icisb_partner' ), true ) ) {
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! in_array( get_current_screen()->post_type, array( 'icisb_programme', 'icisb_partner', 'icisb_consultancy', 'icisb_corporate', 'icisb_person' ), true ) ) {
 		return;
 	}
 

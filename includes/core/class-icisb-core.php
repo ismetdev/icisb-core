@@ -54,6 +54,8 @@ final class ICISB_Core {
 			require_once ICISB_CORE_DIR . 'includes/programmes/admin-columns.php';
 			require_once ICISB_CORE_DIR . 'includes/events/meta-box.php';
 			require_once ICISB_CORE_DIR . 'includes/admin/media-field.php';
+			require_once ICISB_CORE_DIR . 'includes/services/meta-box.php';
+			require_once ICISB_CORE_DIR . 'includes/services/save.php';
 			require_once ICISB_CORE_DIR . 'includes/partners/meta-box.php';
 			require_once ICISB_CORE_DIR . 'includes/entries/admin.php';
 			require_once ICISB_CORE_DIR . 'includes/entries/export.php';
