@@ -64,6 +64,13 @@ function icisb_default_settings() {
 		'retention_months'    => '',
 		'rate_limit'          => 5,
 		'ack_email'           => false,
+		// Page for the Enquire button of each service type. 0 means the contact page.
+		'cta_consult_page'    => 0,
+		'cta_corporate_page'  => 0,
+		// Page to open after a form is sent, for each form. 0 keeps the message on the same page.
+		'done_page_register'  => 0,
+		'done_page_corporate' => 0,
+		'done_page_general'   => 0,
 	);
 }
 

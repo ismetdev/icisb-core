@@ -10,11 +10,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * The ten capabilities of a post type that has its own capability type.
+ *
+ * @param string $plural Plural part of the capability type, for example icisb_corporates.
+ * @return string[]
+ */
+function icisb_post_type_caps( $plural ) {
+	return array(
+		'edit_' . $plural,
+		'edit_others_' . $plural,
+		'edit_published_' . $plural,
+		'edit_private_' . $plural,
+		'publish_' . $plural,
+		'read_private_' . $plural,
+		'delete_' . $plural,
+		'delete_others_' . $plural,
+		'delete_published_' . $plural,
+		'delete_private_' . $plural,
+	);
+}
+
+/**
  * Roles with their names and capabilities.
+ *
+ * The internal role names never change. The names shown in the admin are
+ * Training Manager (icisb_programme_manager) and Content Editor (icisb_news_editor).
  *
  * @return array Role => array of name and caps.
  */
 function icisb_role_definitions() {
+	// Training Manager edits corporate training. Content Editor edits consultancy services.
+	$corporate   = icisb_post_type_caps( 'icisb_corporates' );
+	$consultancy = icisb_post_type_caps( 'icisb_consultancies' );
+	$people      = icisb_post_type_caps( 'icisb_people' );
+
 	$programmes = array(
 		'edit_icisb_programmes',
 		'edit_others_icisb_programmes',
@@ -55,12 +84,12 @@ function icisb_role_definitions() {
 
 	return array(
 		'icisb_programme_manager' => array(
-			'name' => __( 'Programme Manager', 'icisb-core' ),
-			'caps' => array_merge( array( 'read', 'upload_files', 'icisb_manage_own_uploads' ), $programmes ),
+			'name' => __( 'Training Manager', 'icisb-core' ),
+			'caps' => array_merge( array( 'read', 'upload_files', 'icisb_manage_own_uploads' ), $programmes, $corporate ),
 		),
 		'icisb_news_editor'       => array(
-			'name' => __( 'News Editor', 'icisb-core' ),
-			'caps' => array_merge( array( 'read', 'upload_files' ), $posts, $partners ),
+			'name' => __( 'Content Editor', 'icisb-core' ),
+			'caps' => array_merge( array( 'read', 'upload_files' ), $posts, $partners, $consultancy, $people ),
 		),
 		'icisb_enquiry_officer'   => array(
 			'name' => __( 'Enquiry Officer', 'icisb-core' ),
@@ -72,6 +101,9 @@ function icisb_role_definitions() {
 			'caps' => array_merge(
 				$programmes,
 				$partners,
+				$corporate,
+				$consultancy,
+				$people,
 				array(
 					'delete_icisb_partners',
 					'delete_others_icisb_partners',
@@ -104,5 +136,27 @@ function icisb_add_roles() {
 		foreach ( $definition['caps'] as $cap ) {
 			$role->add_cap( $cap );
 		}
+
+		icisb_rename_role( $slug, $definition['name'] );
 	}
+}
+
+/**
+ * Change the name an existing role shows in the admin. The role key stays.
+ *
+ * @param string $slug Role key.
+ * @param string $name New name.
+ */
+function icisb_rename_role( $slug, $name ) {
+	$roles = wp_roles();
+
+	// The administrator keeps its own name.
+	if ( 'administrator' === $slug || ! isset( $roles->roles[ $slug ] ) || $roles->roles[ $slug ]['name'] === $name ) {
+		return;
+	}
+
+	$roles->roles[ $slug ]['name'] = $name;
+	$roles->role_names[ $slug ]    = $name;
+
+	update_option( $roles->role_key, $roles->roles );
 }

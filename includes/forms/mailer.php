@@ -15,9 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $form   Form key.
  * @param array  $fields Schema fields.
  * @param array  $values Clean values.
+ * @param string $service_title Title of the service the visitor came from, or empty.
  * @return array Keys to and sent.
  */
-function icisb_send_form_mail( $form, array $fields, array $values ) {
+function icisb_send_form_mail( $form, array $fields, array $values, $service_title = '' ) {
 	$settings = icisb_get_settings();
 	$to       = 'general' === $form ? $settings['route_general'] : $settings['route_training'];
 	$to       = $to ? $to : get_option( 'admin_email' );
@@ -34,6 +35,11 @@ function icisb_send_form_mail( $form, array $fields, array $values ) {
 		}
 
 		$lines[] = ( 'consent' === $name ? __( 'Consent given', 'icisb-core' ) : $field['label'] ) . ': ' . $value;
+	}
+
+	// The service page the visitor came from.
+	if ( '' !== $service_title ) {
+		$lines[] = __( 'Service page', 'icisb-core' ) . ': ' . $service_title;
 	}
 
 	/* translators: %s: form name. */

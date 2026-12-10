@@ -71,6 +71,13 @@ function icisb_build_hidden_fields( $form ) {
 		$html .= '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
 	}
 
+	// A service chosen with ?service=<id>. It only adds context to the entry and the email.
+	$service = icisb_requested_service( $form );
+
+	if ( $service ) {
+		$html .= '<input type="hidden" name="icisb_service" value="' . esc_attr( (string) $service['id'] ) . '">';
+	}
+
 	// Honeypot. People never see it, simple bots fill it.
 	return $html . '<input type="text" name="icisb_website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>';
 }
@@ -146,10 +153,11 @@ function icisb_validate_form( array $fields, array $input ) {
  * Save an entry.
  *
  * @param string $form   Form key.
- * @param array  $values Clean values.
+ * @param array  $values     Clean values.
+ * @param int    $service_id Service the visitor came from, or 0.
  * @return int Entry ID, or 0 on failure.
  */
-function icisb_save_entry( $form, array $values ) {
+function icisb_save_entry( $form, array $values, $service_id = 0 ) {
 	$id = wp_insert_post(
 		array(
 			'post_type'   => 'icisb_entry',
@@ -173,6 +181,10 @@ function icisb_save_entry( $form, array $values ) {
 		'privacy_url'  => icisb_get_site_details()['privacy_policy_url'],
 		'status'       => 'new',
 	);
+
+	if ( $service_id ) {
+		$meta['service_id'] = (int) $service_id;
+	}
 
 	foreach ( $meta as $key => $value ) {
 		update_post_meta( $id, '_icisb_' . $key, wp_slash( $value ) );
@@ -227,21 +239,27 @@ function icisb_process_form( $form, array $input ) {
 		return icisb_form_response( 'error', $limited, array(), $values );
 	}
 
+	// A service the visitor came from. Only a published one counts.
+	$service = in_array( $form, array( 'corporate', 'general' ), true ) ? icisb_form_service( $text( 'icisb_service' ) ) : null;
+
 	// Save first, so nothing is lost when mail fails.
-	$entry = icisb_save_entry( $form, $values );
+	$entry = icisb_save_entry( $form, $values, $service ? $service['id'] : 0 );
 
 	if ( ! $entry ) {
 		return icisb_form_response( 'error', __( 'Your message could not be saved. Please try again.', 'icisb-core' ), array(), $values );
 	}
 
-	$mail = icisb_send_form_mail( $form, $fields, $values );
+	$mail = icisb_send_form_mail( $form, $fields, $values, $service ? $service['title'] : '' );
 
 	update_post_meta( $entry, '_icisb_sent_to', $mail['to'] );
 	update_post_meta( $entry, '_icisb_mail_result', $mail['sent'] ? 'sent' : 'failed' );
 
 	do_action( 'icisb_form_sent', $form, $entry );
 
-	return $sent;
+	// The "After sending, go to page" setting. Empty keeps the message on the page.
+	$after = icisb_form_after_send_url( $form );
+
+	return $after ? $sent + array( 'redirect' => $after ) : $sent;
 }
 
 /**
@@ -254,6 +272,13 @@ function icisb_handle_post() {
 	$form   = isset( $input['icisb_form'] ) ? sanitize_key( $input['icisb_form'] ) : '';
 	$result = icisb_process_form( $form, $input );
 	$back   = strtok( wp_validate_redirect( (string) wp_get_raw_referer(), home_url( '/' ) ), '#' );
+
+	// Sent, and the form has a page to go to.
+	if ( 'sent' === $result['status'] && ! empty( $result['redirect'] ) ) {
+		nocache_headers();
+		wp_safe_redirect( $result['redirect'], 303 );
+		exit;
+	}
 
 	// Anyone can post here, so cap how many results one visitor can store.
 	if ( isset( icisb_forms()[ $form ] ) && icisb_rate_limit_take( 'result', ICISB_MAX_RESULTS ) ) {
@@ -318,6 +343,15 @@ function icisb_read_form_result( $form ) {
 	// phpcs:enable
 
 	$old = $programme && isset( icisb_open_programme_options()[ $programme ] ) ? array( 'programme' => (string) $programme ) : array();
+
+	// ?service=<id> on the corporate and general forms chooses the topic.
+	$service = icisb_requested_service( $form );
+
+	if ( $service && 'corporate' === $form ) {
+		$old['training_topic'] = $service['title'];
+	} elseif ( $service ) {
+		$old['enquiry_type'] = 'corporate' === $service['type'] ? 'training' : 'consultancy';
+	}
 
 	return icisb_form_response( 'none', '', array(), $old );
 }

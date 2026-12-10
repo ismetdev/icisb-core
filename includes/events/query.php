@@ -57,16 +57,17 @@ function icisb_build_event_item( WP_Post $post ) {
 	}
 
 	return array(
-		'post_id'    => $post->ID,
-		'title'      => icisb_plain_text( $post->post_title ),
-		'url'        => (string) get_permalink( $post ),
-		'start'      => $start,
-		'end'        => $end < $start ? $start : $end,
-		'time'       => (string) get_post_meta( $post->ID, '_icisb_event_time', true ),
-		'venue'      => (string) get_post_meta( $post->ID, '_icisb_event_venue', true ),
-		'mode'       => (string) get_post_meta( $post->ID, '_icisb_event_mode', true ),
-		'categories' => $categories,
-		'is_sample'  => (bool) get_post_meta( $post->ID, '_icisb_sample', true ),
+		'post_id'      => $post->ID,
+		'title'        => icisb_plain_text( $post->post_title ),
+		'url'          => (string) get_permalink( $post ),
+		'start'        => $start,
+		'end'          => $end < $start ? $start : $end,
+		'time'         => (string) get_post_meta( $post->ID, '_icisb_event_time', true ),
+		'venue'        => (string) get_post_meta( $post->ID, '_icisb_event_venue', true ),
+		'mode'         => (string) get_post_meta( $post->ID, '_icisb_event_mode', true ),
+		'register_url' => (string) get_post_meta( $post->ID, '_icisb_event_register_url', true ),
+		'categories'   => $categories,
+		'is_sample'    => (bool) get_post_meta( $post->ID, '_icisb_sample', true ),
 	);
 }
 

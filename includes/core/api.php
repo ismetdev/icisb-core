@@ -155,3 +155,61 @@ function icisb_get_form_result( string $form ) {
 function icisb_form_action_url() {
 	return admin_url( 'admin-post.php' );
 }
+
+/**
+ * One published consultancy service or corporate training offer.
+ *
+ * @param int $id Post ID.
+ * @return array|null
+ */
+function icisb_get_service( int $id ) {
+	require_once ICISB_CORE_DIR . 'includes/services/query.php';
+
+	return icisb_query_service( $id );
+}
+
+/**
+ * Published services, by title or in the order of the ids given.
+ *
+ * @param array $args type (consultancy, corporate or empty), per_page, paged, ids.
+ * @return array List of service items.
+ */
+function icisb_get_services( array $args = array() ) {
+	require_once ICISB_CORE_DIR . 'includes/services/query.php';
+
+	return icisb_query_services( $args );
+}
+
+/**
+ * The ordered field list of a service type, so the theme can print fields it does
+ * not know about yet.
+ *
+ * @param string $type consultancy or corporate.
+ * @return array Field name => definition (label, hint, type, options, fields and so on).
+ */
+function icisb_get_service_fields( string $type ) {
+	$types = array(
+		'consultancy' => 'icisb_consultancy',
+		'corporate'   => 'icisb_corporate',
+	);
+
+	if ( ! isset( $types[ $type ] ) ) {
+		return array();
+	}
+
+	require_once ICISB_CORE_DIR . 'includes/services/fields.php';
+
+	return icisb_service_fields( $types[ $type ] );
+}
+
+/**
+ * Published people, by sort order then name.
+ *
+ * @param array $args group (slug).
+ * @return array List of person items.
+ */
+function icisb_get_people( array $args = array() ) {
+	require_once ICISB_CORE_DIR . 'includes/people/query.php';
+
+	return icisb_query_people( $args );
+}

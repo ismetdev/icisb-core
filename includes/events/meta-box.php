@@ -30,10 +30,11 @@ function icisb_event_meta_box( $post ) {
 	};
 
 	$fields = array(
-		'event_start' => array( 'date', __( 'Start date', 'icisb-core' ) ),
-		'event_end'   => array( 'date', __( 'End date', 'icisb-core' ) ),
-		'event_time'  => array( 'text', __( 'Time', 'icisb-core' ) ),
-		'event_venue' => array( 'text', __( 'Venue', 'icisb-core' ) ),
+		'event_start'        => array( 'date', __( 'Start date', 'icisb-core' ) ),
+		'event_end'          => array( 'date', __( 'End date', 'icisb-core' ) ),
+		'event_time'         => array( 'text', __( 'Time', 'icisb-core' ) ),
+		'event_venue'        => array( 'text', __( 'Venue', 'icisb-core' ) ),
+		'event_register_url' => array( 'url', __( 'Registration link (optional)', 'icisb-core' ) ),
 	);
 
 	wp_nonce_field( 'icisb_event_save', 'icisb_event_nonce' );
@@ -83,12 +84,13 @@ function icisb_event_save( $post_id ) {
 	$mode  = sanitize_key( $in['event_mode'] ?? '' );
 
 	$values = array(
-		'is_event'    => empty( $in['is_event'] ) ? '' : '1',
-		'event_start' => $start,
-		'event_end'   => '' !== $end && $end < $start ? $start : $end,
-		'event_time'  => sanitize_text_field( $in['event_time'] ?? '' ),
-		'event_venue' => sanitize_text_field( $in['event_venue'] ?? '' ),
-		'event_mode'  => isset( icisb_event_modes()[ $mode ] ) ? $mode : '',
+		'is_event'           => empty( $in['is_event'] ) ? '' : '1',
+		'event_start'        => $start,
+		'event_end'          => '' !== $end && $end < $start ? $start : $end,
+		'event_time'         => sanitize_text_field( $in['event_time'] ?? '' ),
+		'event_venue'        => sanitize_text_field( $in['event_venue'] ?? '' ),
+		'event_register_url' => esc_url_raw( trim( (string) ( $in['event_register_url'] ?? '' ) ), array( 'http', 'https' ) ),
+		'event_mode'         => isset( icisb_event_modes()[ $mode ] ) ? $mode : '',
 	);
 
 	foreach ( $values as $key => $value ) {

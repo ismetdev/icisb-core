@@ -38,7 +38,7 @@ function icisb_sample_menu() {
 function icisb_sample_ids() {
 	return get_posts(
 		array(
-			'post_type'      => array( 'icisb_programme', 'post', 'icisb_partner' ),
+			'post_type'      => array( 'icisb_programme', 'post', 'icisb_partner', 'icisb_consultancy', 'icisb_corporate' ),
 			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
 			'posts_per_page' => -1, // phpcs:ignore WordPress.WP.PostsPerPage
 			'fields'         => 'ids',
@@ -107,13 +107,110 @@ function icisb_sample_date( $months, $day ) {
 }
 
 /**
+ * Create two sample services of each type.
+ *
+ * @return int[] IDs.
+ */
+function icisb_sample_create_services() {
+	$ids = array();
+
+	// Two sample services of each type. Sample amounts are only for layout tests.
+	$services = array(
+		array( 'icisb_consultancy', 'Strategy Review', 'Sample summary of a consultancy service.', '', '' ),
+		array( 'icisb_consultancy', 'Process Improvement', 'Sample summary of another consultancy service.', '4500', 'per project' ),
+		array( 'icisb_corporate', 'Team Communication Workshop', 'Sample summary of a corporate training offer.', '', '' ),
+		array( 'icisb_corporate', 'Leadership Day', 'Sample summary of another corporate training offer.', '3000', 'per group' ),
+	);
+
+	$benefits     = array(
+		array(
+			'title' => 'First sample benefit',
+			'text'  => 'Sample text.',
+		),
+		array(
+			'title' => 'Second sample benefit',
+			'text'  => 'Sample text.',
+		),
+	);
+	$deliverables = array(
+		array(
+			'title' => 'Sample report',
+			'text'  => 'Sample text.',
+		),
+	);
+	$faq          = array(
+		array(
+			'question' => 'Is this a sample question?',
+			'answer'   => 'Yes. This is sample text.',
+		),
+	);
+
+	foreach ( $services as list( $type, $title, $summary, $amount, $unit ) ) {
+		$meta = array(
+			'svc_overview'     => '<p>This is sample text for testing the website layout. It does not describe a real service.</p>',
+			'svc_benefits'     => wp_json_encode( $benefits ),
+			'svc_deliverables' => wp_json_encode( $deliverables ),
+			'svc_audience'     => '<p>Sample audience text.</p>',
+			'svc_faq'          => wp_json_encode( $faq ),
+			'svc_price_amount' => $amount,
+			'svc_price_unit'   => $unit,
+			'svc_price_quote'  => '' === $amount ? '1' : '',
+		);
+
+		if ( 'icisb_corporate' === $type ) {
+			$meta['svc_format']   = array( 'physical', 'online' );
+			$meta['svc_duration'] = '1 day';
+		}
+
+		$ids[] = icisb_sample_insert(
+			array(
+				'post_type'    => $type,
+				'post_title'   => $title,
+				'post_excerpt' => $summary,
+			),
+			array_filter(
+				$meta,
+				static function ( $value ) {
+					return '' !== $value;
+				}
+			)
+		);
+	}
+
+	return $ids;
+}
+
+/**
  * Create the sample content, unless some exists.
  *
  * @return bool
  */
 function icisb_sample_create() {
-	if ( ! icisb_sample_allowed() || icisb_sample_ids() ) {
+	if ( ! icisb_sample_allowed() ) {
 		return false;
+	}
+
+	// Sample data from version 1 exists but has no services yet: add only the services.
+	if ( icisb_sample_ids() ) {
+		$has_services = get_posts(
+			array(
+				'post_type'      => array( 'icisb_consultancy', 'icisb_corporate' ),
+				'post_status'    => 'any',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => '_icisb_sample', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => '1', // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+
+		if ( $has_services ) {
+			return false;
+		}
+
+		icisb_sample_create_services();
+		icisb_purge_cache();
+
+		return true;
 	}
 
 	// Title, category, type, modes, months ahead, fee, featured, open, HRD, duration.
@@ -219,6 +316,8 @@ function icisb_sample_create() {
 			wp_set_object_terms( $id, (int) $term['term_id'], 'icisb_sector' );
 		}
 	}
+
+	icisb_sample_create_services();
 
 	icisb_purge_cache();
 

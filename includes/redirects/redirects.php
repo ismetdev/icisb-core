@@ -43,7 +43,8 @@ function icisb_seed_redirects() {
 	$targets = array(
 		'/programmes/'           => array( 'artificial-intelligence', 'power-bi', 'occupational-safety-and-health', 'cyber-security', 'blockchain', 'illustrator', 'android-app-development', 'fundamentals-of-digital-marketing', 'finance-for-non-finance-managers', 'cibfl', 'cstp', 'lead-forward-leadership-skills-for-young-professionals-2' ),
 		'/'                      => array( 'sample-page' ),
-		'/consultancy-projects/' => array( '4794-2', 'list-of-consultants' ),
+		'/consultancy-projects/' => array( '4794-2' ),
+		'/our-people/'           => array( 'list-of-consultants' ),
 		'/about/'                => array( 'kod-bidang', 'our-clients/tenaga-nasional-berhad-tnb' ),
 	);
 	$list    = array();
@@ -136,4 +137,30 @@ function icisb_do_redirect() {
 		wp_redirect( $target, 301, 'ICISB Core' ); // phpcs:ignore WordPress.Security.SafeRedirect
 		exit;
 	}
+}
+
+/**
+ * One-time update for version 2: /list-of-consultants/ goes to /our-people/.
+ *
+ * Only the untouched version 1 rule is changed. A rule an admin edited, disabled
+ * or removed is left alone. Runs once.
+ */
+function icisb_update_redirects_v2() {
+	if ( get_option( 'icisb_redirects_v2_done' ) ) {
+		return;
+	}
+
+	$rows = get_option( ICISB_REDIRECTS_OPTION );
+
+	if ( is_array( $rows ) ) {
+		foreach ( $rows as $index => $row ) {
+			if ( is_array( $row ) && '/list-of-consultants/' === ( $row['from'] ?? '' ) && '/consultancy-projects/' === ( $row['to'] ?? '' ) && ! empty( $row['enabled'] ) ) {
+				$rows[ $index ]['to'] = '/our-people/';
+			}
+		}
+
+		update_option( ICISB_REDIRECTS_OPTION, $rows );
+	}
+
+	update_option( 'icisb_redirects_v2_done', '1' );
 }

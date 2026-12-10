@@ -110,7 +110,8 @@ function icisb_build_form_schema( $form ) {
 				icisb_field( 'contact_person', __( 'Contact person', 'icisb-core' ), 'text', $name ),
 				icisb_field( 'email', __( 'Email address', 'icisb-core' ), 'email', $email ),
 				icisb_field( 'phone', __( 'Phone number', 'icisb-core' ), 'tel', $phone ),
-				icisb_field( 'training_topic', __( 'Training topic', 'icisb-core' ) ),
+				// Free text. The options are suggestions: titles of published Corporate Training offers.
+				icisb_field( 'training_topic', __( 'Training topic', 'icisb-core' ), 'text', array( 'options' => icisb_corporate_topic_options() ) ),
 				icisb_field( 'preferred_dates', __( 'Preferred dates', 'icisb-core' ), 'date' ),
 				icisb_field( 'participants', __( 'Estimated participants', 'icisb-core' ), 'number' ),
 				icisb_field( 'requirements', __( 'Specific requirements', 'icisb-core' ), 'textarea' ),
@@ -140,4 +141,61 @@ function icisb_build_form_schema( $form ) {
 	$fields[] = icisb_field( 'consent', __( 'I agree that ICISB may collect and use my details to respond to this form, as described in the Privacy Policy.', 'icisb-core' ), 'checkbox', $req );
 
 	return apply_filters( 'icisb_form_schema', $fields, $form );
+}
+
+/**
+ * A published service by ID, for the forms. Null for anything else.
+ *
+ * @param mixed $id Service ID.
+ * @return array|null Service item.
+ */
+function icisb_form_service( $id ) {
+	$id = is_scalar( $id ) ? absint( $id ) : 0;
+
+	return $id ? icisb_get_service( $id ) : null;
+}
+
+/**
+ * The service named in the address (?service=<id>), for the corporate and general forms.
+ *
+ * @param string $form Form key.
+ * @return array|null Service item.
+ */
+function icisb_requested_service( $form ) {
+	// A link from a service page. It only chooses a value on a form, so no nonce.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( ! in_array( $form, array( 'corporate', 'general' ), true ) || empty( $_GET['service'] ) || ! is_string( $_GET['service'] ) ) {
+		return null;
+	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	return icisb_form_service( sanitize_text_field( wp_unslash( $_GET['service'] ) ) );
+}
+
+/**
+ * Titles of published Corporate Training offers, for the topic suggestions.
+ *
+ * @return array Title => title.
+ */
+function icisb_corporate_topic_options() {
+	$options = array();
+
+	foreach ( icisb_get_services( array( 'type' => 'corporate' ) ) as $item ) {
+		$options[ $item['title'] ] = $item['title'];
+	}
+
+	return $options;
+}
+
+/**
+ * Where a form sends the visitor after it is sent. Empty means stay on the page.
+ *
+ * @param string $form Form key.
+ * @return string
+ */
+function icisb_form_after_send_url( $form ) {
+	$page = icisb_get_settings()[ 'done_page_' . $form ] ?? 0;
+	$post = $page ? get_post( (int) $page ) : null;
+
+	return $post && 'page' === $post->post_type && 'publish' === $post->post_status ? (string) get_permalink( $post ) : '';
 }
